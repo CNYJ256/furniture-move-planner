@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>家具搬运路线</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f6f9;
+      --ink: #15243b;
+      --muted: #526176;
+      --border: #c7d0dc;
+      --rule: #e1e6ee;
+      --door: #225fd0;
+      --route: #11796f;
+      --box: #a84118;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      color: var(--ink);
+      background: var(--page);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(100% - 48px, 1320px); margin: auto; padding: 24px 0 22px; }
+    header { margin: 0 14px 20px; }
+    h1 { margin: 0 0 8px; font-size: clamp(30px, 4.2vw, 48px); line-height: 1.15; }
+    header p { margin: 0; color: var(--muted); font-size: clamp(14px, 1.7vw, 18px); }
+    .viewer { overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
+    .layout { display: grid; grid-template-columns: minmax(0, 2.65fr) minmax(280px, 1fr); }
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center;
+      min-height: 50px; margin: 0; padding: 10px 20px; list-style: none;
+      border-bottom: 1px solid var(--border); font-size: 13px;
+    }
+    .legend li { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+    .sample { width: 22px; border-top: 3px solid var(--ink); }
+    .sample.door { border-color: var(--door); }
+    .sample.route { border-color: var(--route); border-top-style: dashed; }
+    .sample.box { width: 17px; height: 10px; border: 1px solid var(--box); border-radius: 2px; background: #fbc391; }
+    figure { margin: 0; background: #f9fbfd; }
+    #plan { display: block; width: 100%; aspect-ratio: 1.24; max-height: max(475px, calc(100svh - 237px)); }
+    .wall, .door-line, .route-line, .cargo, .cargo-axis { vector-effect: non-scaling-stroke; }
+    .wall { stroke: var(--ink); stroke-width: 2.1; stroke-linecap: round; }
+    .door-line { stroke: #8b9bad; stroke-width: 1.4; stroke-dasharray: 3 3; }
+    .door-line.active { stroke: var(--door); stroke-width: 3; stroke-dasharray: none; }
+    .route-line { fill: none; stroke: var(--route); stroke-width: 2; stroke-dasharray: 4 5; }
+    .cargo { fill: #fbc391; stroke: var(--box); stroke-width: 2.1; }
+    .cargo-axis { stroke: var(--box); stroke-width: 1.5; }
+    .room {
+      fill: #5a6b80; text-anchor: middle;
+      dominant-baseline: middle; paint-order: stroke; stroke: white; stroke-width: .18em;
+    }
+    .obstacle { fill: #d8e1ec; stroke: #68788b; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+    .controls {
+      display: grid; grid-template-columns: auto auto minmax(40px, 1fr) 7.5ch;
+      align-items: center; gap: 10px;
+      border-top: 1px solid var(--border); padding: 12px 16px;
+    }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 2px solid var(--door); outline-offset: 2px; }
+    .control { min-height: 38px; border: 1px solid var(--border); border-radius: 7px; padding: 0 13px; color: var(--ink); background: #fff; font-size: 14px; }
+    .control.primary { border-color: var(--door); color: #fff; background: var(--door); min-width: 68px; }
+    .control:hover { filter: brightness(.96); }
+    input[type="range"] { width: 100%; margin: 0; accent-color: var(--door); cursor: pointer; }
+    .timer, .angle { font-variant-numeric: tabular-nums; }
+    .timer { text-align: right; font-size: 13px; color: var(--muted); }
+    aside { border-left: 1px solid var(--border); padding: 19px 17px; }
+    h2 { font-size: 20px; margin: 0 0 11px; }
+    .size { margin: 0 0 6px; font-size: clamp(20px, 2.5vw, 27px); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .secondary { margin: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .doors { margin: 0 0 19px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .doors div { border-block: 1px solid var(--rule); padding: 8px 0; }
+    dt { color: var(--muted); font-size: 13px; }
+    dd { margin: 3px 0 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .stages { max-height: 290px; overflow: auto; list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
+    .stages li { border-bottom: 1px solid var(--rule); }
+    .stage-button {
+      display: grid; grid-template-columns: 2ch minmax(0, 1fr) auto; gap: 8px;
+      width: 100%; min-height: 38px; padding: 7px 8px; align-items: center;
+      border: 0; background: transparent; color: var(--ink); text-align: left; font-size: 14px;
+    }
+    .stage-button:hover { background: #f4f7fc; }
+    .stage-button[aria-current="step"] { background: #eaf1ff; color: #174b9e; font-weight: 650; }
+    .stage-button span:last-child { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .stage-detail { min-height: 3em; margin: 12px 0 5px; line-height: 1.5; font-size: 14px; }
+    .angle { margin: 0; color: var(--muted); font-size: 13px; }
+    .note { margin: 12px 14px 0; font-size: 13px; color: var(--muted); line-height: 1.65; }
+    @media (max-width: 870px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      aside { border-top: 1px solid var(--border); border-left: 0; }
+      #plan { max-height: none; }
+    }
+    @media (max-width: 520px) {
+      main { width: calc(100% - 24px); padding-top: 18px; }
+      header, .note { margin-inline: 3px; }
+      .legend { padding-inline: 12px; gap: 8px 14px; }
+      .controls { padding: 10px; gap: 7px; }
+      .control { padding-inline: 9px; }
+      .control.primary { min-width: 52px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>家具搬运路线</h1>
+      <p id="summary"></p>
+    </header>
+    <section class="viewer" aria-label="二维搬运动画">
+      <div class="layout">
+        <div>
+          <ul class="legend" aria-label="图例">
+            <li><span class="sample" aria-hidden="true"></span>墙线</li>
+            <li><span class="sample door" aria-hidden="true"></span>通行门洞</li>
+            <li><span class="sample route" aria-hidden="true"></span>中心路线</li>
+            <li><span class="sample box" aria-hidden="true"></span>搬运外廓</li>
+          </ul>
+          <figure>
+            <svg id="plan"  role="img" aria-labelledby="drawing-title drawing-description" xmlns="http://www.w3.org/2000/svg">
+              <title id="drawing-title">家具搬运的平面动画</title>
+              <desc id="drawing-description">橙色矩形按搬运姿态的占地尺寸绘制，沿校验后的路线移动和旋转。</desc>
+              <defs>
+                <pattern id="grid" width=".5" height=".5" patternUnits="userSpaceOnUse">
+                  <path d="M .5 0 H 0 V .5" fill="none" stroke="#e5ebf3" stroke-width=".025"/>
+                </pattern>
+              </defs>
+              <rect id="grid-field" fill="url(#grid)"/>
+              <g id="obstacles"></g>
+              <g id="walls"></g>
+              <g id="door-lines"></g>
+              <g id="room-labels"></g>
+              <polyline id="route-line" class="route-line"/>
+              <g id="cargo">
+                <rect id="cargo-shape" class="cargo"/>
+                <line id="cargo-axis" class="cargo-axis" y1="0" y2="0"/>
+              </g>
+            </svg>
+          </figure>
+          <div class="controls" aria-label="播放控制">
+            <button class="control primary" id="play" type="button">播放</button>
+            <button class="control" id="reset" type="button">重置</button>
+            <input id="seek" type="range" min="0" step=".01" value="0" aria-label="动画进度">
+            <span class="timer" id="timer"></span>
+          </div>
+        </div>
+        <aside aria-label="搬运尺寸与步骤">
+          <h2 id="cargo-title"></h2>
+          <p class="size" id="cargo-size"></p>
+          <p class="secondary" id="cargo-description"></p>
+          <dl class="doors" id="door-widths"></dl>
+          <h2>搬运步骤</h2>
+          <ol class="stages" id="stages"></ol>
+          <p class="stage-detail" id="stage-detail" aria-live="polite"></p>
+          <p class="angle" id="angle"></p>
+          <p class="angle" id="clearance"></p>
+        </aside>
+      </div>
+    </section>
+    <p class="note">动画按零厚度墙线、所经门扇全开及图中已知障碍物计算。净开口位置未知时按几何门洞居中。实际尺寸、门框与门扇突出、搬运人手空间和可用高度以现场为准。</p>
+    <noscript><p>请启用 JavaScript 以播放搬运动画。</p></noscript>
+  </main>
+  <script type="application/json" id="route-data">
+@@ROUTE_DATA@@
+  </script>
+  <script>
+    const byId = id => document.getElementById(id);
+    const route = JSON.parse(byId("route-data").textContent);
+    const frames = route.keyframes;
+    const stages = route.stages;
+    const duration = frames[frames.length - 1].seconds;
+
+    function svg(parent, tag, attributes) {
+      const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+      byId(parent).append(element);
+      return element;
+    }
+
+    function addLine(parent, start, end, className) {
+      return svg(parent, "line", { x1: start[0], y1: start[1], x2: end[0], y2: end[1], class: className });
+    }
+
+    byId("summary").textContent = route.summary;
+    const drawing = byId("plan");
+    drawing.setAttribute("viewBox", route.extent.join(" "));
+    ["x", "y", "width", "height"].forEach((attribute, index) => {
+      byId("grid-field").setAttribute(attribute, route.extent[index]);
+    });
+    for (const obstacle of route.floorplan.obstacles || []) {
+      svg("obstacles", "polygon", {
+        points: obstacle.polygon.map(point => point.join(",")).join(" "), class: "obstacle",
+      });
+    }
+    for (const wall of route.floorplan.walls) addLine("walls", wall.start, wall.end, "wall");
+
+    const passable = new Map(route.doors.map(door => [door.id, door]));
+    for (const door of route.floorplan.doors) {
+      const opening = passable.get(door.id);
+      if (opening) {
+        addLine("door-lines", opening.clear_start, opening.clear_end, "door-line active");
+        if (door.clear_width_m + .001 < Math.hypot(
+          door.opening_end[0] - door.opening_start[0],
+          door.opening_end[1] - door.opening_start[1],
+        )) {
+          addLine("walls", door.opening_start, opening.clear_start, "wall");
+          addLine("walls", opening.clear_end, door.opening_end, "wall");
+        }
+      } else {
+        addLine("door-lines", door.opening_start, door.opening_end, "door-line");
+      }
+    }
+
+    for (const area of route.floorplan.areas || []) {
+      svg("room-labels", "text", {
+        x: area.point[0], y: area.point[1], class: "room",
+        "font-size": Math.max(route.extent[2], route.extent[3]) * .022,
+      }).textContent = area.name;
+    }
+
+    byId("route-line").setAttribute("points", frames.map(frame => frame.x + "," + frame.y).join(" "));
+    const { length, width, vertical_height: height } = route.footprint_m;
+    const shape = byId("cargo-shape");
+    shape.setAttribute("x", -length / 2);
+    shape.setAttribute("y", -width / 2);
+    shape.setAttribute("width", length);
+    shape.setAttribute("height", width);
+    byId("cargo-axis").setAttribute("x1", -length * .34);
+    byId("cargo-axis").setAttribute("x2", length * .34);
+    byId("cargo-title").textContent = route.form_label + " · " + route.axis_label;
+    byId("cargo-size").textContent = length.toFixed(2) + " × " + width.toFixed(2) + " m";
+    byId("cargo-description").textContent = "平面占地 · 搬运高度 " + height.toFixed(2) + " m";
+    byId("clearance").textContent = "模型最小间距 ≥ " + route.clearance_cm + " cm";
+    for (const door of route.doors) {
+      const entry = document.createElement("div");
+      const name = document.createElement("dt");
+      const value = document.createElement("dd");
+      name.textContent = door.id + " 净宽";
+      value.textContent = door.clear_width_m.toFixed(2) + " m";
+      entry.append(name, value);
+      byId("door-widths").append(entry);
+    }
+
+    const play = byId("play");
+    const seek = byId("seek");
+    seek.max = duration;
+    let position = 0;
+    let startTime = null;
+    let animationFrame = null;
+    let activeStage = -1;
+
+    function formatTime(seconds) {
+      const whole = Math.floor(seconds);
+      return Math.floor(whole / 60) + ":" + String(whole % 60).padStart(2, "0");
+    }
+
+    const stageButtons = stages.map((stage, index) => {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.className = "stage-button";
+      button.type = "button";
+      for (const content of [String(index + 1), stage.label, formatTime(frames[stage.from].seconds)]) {
+        const span = document.createElement("span");
+        span.textContent = content;
+        button.append(span);
+      }
+      button.addEventListener("click", () => {
+        pause();
+        draw(frames[stage.from].seconds);
+      });
+      item.append(button);
+      byId("stages").append(item);
+      return button;
+    });
+
+    function draw(seconds) {
+      position = Math.min(duration, Math.max(0, seconds));
+      const upper = frames.findIndex(frame => frame.seconds >= position);
+      const next = frames[Math.max(1, upper)];
+      const previous = frames[Math.max(0, upper - 1)];
+      const fraction = (position - previous.seconds) / (next.seconds - previous.seconds);
+      const between = key => previous[key] + (next[key] - previous[key]) * fraction;
+      const degrees = between("degrees");
+      byId("cargo").setAttribute("transform", "translate(" + between("x") + " " + between("y") + ") rotate(" + degrees + ")");
+      seek.value = position;
+      byId("timer").textContent = formatTime(position) + " / " + formatTime(duration);
+      byId("angle").textContent = "平面转角 " + Math.round(degrees) + "°";
+
+      let index = stages.length - 1;
+      while (index > 0 && frames[stages[index].from].seconds > position) index--;
+      if (index !== activeStage) {
+        if (activeStage >= 0) stageButtons[activeStage].removeAttribute("aria-current");
+        activeStage = index;
+        stageButtons[activeStage].setAttribute("aria-current", "step");
+        byId("stage-detail").textContent = stages[activeStage].detail;
+      }
+    }
+
+    function pause() {
+      if (animationFrame !== null) cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+      startTime = null;
+      play.textContent = position === duration ? "重播" : "播放";
+    }
+
+    function tick(now) {
+      if (startTime === null) startTime = now - position * 1000;
+      draw((now - startTime) / 1000);
+      if (position === duration) {
+        pause();
+      } else {
+        animationFrame = requestAnimationFrame(tick);
+      }
+    }
+
+    play.addEventListener("click", () => {
+      if (animationFrame !== null) {
+        pause();
+        return;
+      }
+      if (position === duration) draw(0);
+      play.textContent = "暂停";
+      animationFrame = requestAnimationFrame(tick);
+    });
+
+    byId("reset").addEventListener("click", () => {
+      draw(0);
+      pause();
+    });
+
+    seek.addEventListener("input", () => {
+      draw(Number(seek.value));
+      pause();
+    });
+
+    draw(0);
+  </script>
+</body>
+</html>

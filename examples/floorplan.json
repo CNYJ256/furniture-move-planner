@@ -1,0 +1,877 @@
+{
+  "schema_version": "1.0",
+  "status": "estimated_from_dimensioned_raster",
+  "coordinate_system": {
+    "unit": "m",
+    "origin": "top_left",
+    "x_axis": "right",
+    "y_axis": "down",
+    "scale_source": "plan.pdf overall dimension labels: 13255 mm horizontal, 11140 mm vertical"
+  },
+  "walls": [
+    {
+      "id": "w01",
+      "start": [
+        0.0,
+        0.0
+      ],
+      "end": [
+        4.62,
+        0.0
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w02",
+      "start": [
+        4.62,
+        0.0
+      ],
+      "end": [
+        6.57,
+        0.0
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w03",
+      "start": [
+        6.57,
+        0.0
+      ],
+      "end": [
+        6.57,
+        0.8
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w04",
+      "start": [
+        6.57,
+        0.8
+      ],
+      "end": [
+        7.82,
+        0.8
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w05",
+      "start": [
+        7.82,
+        0.8
+      ],
+      "end": [
+        9.04,
+        0.8
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w06",
+      "start": [
+        9.04,
+        0.8
+      ],
+      "end": [
+        13.02,
+        0.8
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w07",
+      "start": [
+        13.02,
+        0.8
+      ],
+      "end": [
+        13.02,
+        3.73
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w08",
+      "start": [
+        13.02,
+        3.73
+      ],
+      "end": [
+        11.11,
+        3.73
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w09",
+      "start": [
+        11.11,
+        3.73
+      ],
+      "end": [
+        11.11,
+        6.65
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w10",
+      "start": [
+        11.11,
+        6.65
+      ],
+      "end": [
+        11.11,
+        7.92
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w11",
+      "start": [
+        11.11,
+        7.92
+      ],
+      "end": [
+        9.36,
+        7.92
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w12",
+      "start": [
+        9.36,
+        7.92
+      ],
+      "end": [
+        9.36,
+        6.65
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w13",
+      "start": [
+        9.36,
+        6.65
+      ],
+      "end": [
+        9.0,
+        6.65
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w14",
+      "start": [
+        9.0,
+        6.65
+      ],
+      "end": [
+        7.08,
+        6.65
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w15",
+      "start": [
+        7.08,
+        6.65
+      ],
+      "end": [
+        7.08,
+        9.22
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w16",
+      "start": [
+        7.08,
+        10.15
+      ],
+      "end": [
+        7.08,
+        10.41
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w17",
+      "start": [
+        7.08,
+        10.41
+      ],
+      "end": [
+        5.31,
+        10.41
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w18",
+      "start": [
+        5.31,
+        10.41
+      ],
+      "end": [
+        5.31,
+        10.9
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w19",
+      "start": [
+        5.31,
+        10.9
+      ],
+      "end": [
+        1.58,
+        10.9
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w20",
+      "start": [
+        1.58,
+        10.9
+      ],
+      "end": [
+        1.58,
+        7.86
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w21",
+      "start": [
+        1.58,
+        7.86
+      ],
+      "end": [
+        0.64,
+        7.86
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w22",
+      "start": [
+        0.64,
+        7.86
+      ],
+      "end": [
+        0.64,
+        3.73
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w23",
+      "start": [
+        0.64,
+        3.73
+      ],
+      "end": [
+        0.0,
+        3.73
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w24",
+      "start": [
+        0.0,
+        3.73
+      ],
+      "end": [
+        0.0,
+        0.0
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w25",
+      "start": [
+        0.64,
+        3.73
+      ],
+      "end": [
+        2.31,
+        3.73
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w26",
+      "start": [
+        2.31,
+        3.73
+      ],
+      "end": [
+        5.77,
+        3.73
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w27",
+      "start": [
+        4.62,
+        0.0
+      ],
+      "end": [
+        4.62,
+        2.64
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w28",
+      "start": [
+        4.62,
+        2.64
+      ],
+      "end": [
+        4.74,
+        2.64
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w29",
+      "start": [
+        5.53,
+        2.64
+      ],
+      "end": [
+        5.77,
+        2.64
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w30",
+      "start": [
+        5.77,
+        2.64
+      ],
+      "end": [
+        6.57,
+        2.64
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w31",
+      "start": [
+        6.57,
+        2.64
+      ],
+      "end": [
+        6.57,
+        0.8
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w32",
+      "start": [
+        6.57,
+        2.64
+      ],
+      "end": [
+        6.75,
+        2.64
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w33",
+      "start": [
+        7.68,
+        2.64
+      ],
+      "end": [
+        7.82,
+        2.64
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w34",
+      "start": [
+        7.82,
+        2.64
+      ],
+      "end": [
+        9.04,
+        2.64
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w35",
+      "start": [
+        9.04,
+        2.64
+      ],
+      "end": [
+        9.04,
+        0.8
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w36",
+      "start": [
+        7.82,
+        0.8
+      ],
+      "end": [
+        7.82,
+        1.87
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w37",
+      "start": [
+        9.0,
+        3.73
+      ],
+      "end": [
+        9.04,
+        3.73
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w38",
+      "start": [
+        9.04,
+        3.73
+      ],
+      "end": [
+        11.11,
+        3.73
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w39",
+      "start": [
+        9.0,
+        3.73
+      ],
+      "end": [
+        9.0,
+        4.72
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w40",
+      "start": [
+        9.0,
+        6.45
+      ],
+      "end": [
+        9.0,
+        6.65
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w41",
+      "start": [
+        9.36,
+        6.65
+      ],
+      "end": [
+        9.5,
+        6.65
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w42",
+      "start": [
+        10.32,
+        6.65
+      ],
+      "end": [
+        11.11,
+        6.65
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w43",
+      "start": [
+        2.31,
+        3.73
+      ],
+      "end": [
+        2.31,
+        4.35
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w44",
+      "start": [
+        2.31,
+        7.03
+      ],
+      "end": [
+        2.31,
+        7.86
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w45",
+      "start": [
+        1.58,
+        7.86
+      ],
+      "end": [
+        2.31,
+        7.86
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w46",
+      "start": [
+        2.31,
+        7.86
+      ],
+      "end": [
+        4.49,
+        7.86
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w47",
+      "start": [
+        5.24,
+        7.86
+      ],
+      "end": [
+        5.31,
+        7.86
+      ],
+      "thickness_m": 0.0
+    },
+    {
+      "id": "w48",
+      "start": [
+        5.31,
+        7.86
+      ],
+      "end": [
+        5.31,
+        10.41
+      ],
+      "thickness_m": 0.0
+    }
+  ],
+  "doors": [
+    {
+      "id": "d01",
+      "opening_start": [
+        7.08,
+        9.22
+      ],
+      "opening_end": [
+        7.08,
+        10.15
+      ],
+      "clear_width_m": 0.93,
+      "connects": [
+        "outside",
+        "living_room"
+      ],
+      "type": "hinged",
+      "swing": "into_living_room",
+      "state_for_planning": "fully_open"
+    },
+    {
+      "id": "d02",
+      "opening_start": [
+        5.77,
+        2.64
+      ],
+      "opening_end": [
+        5.77,
+        3.73
+      ],
+      "clear_width_m": 0.89,
+      "connects": [
+        "living_room",
+        "master_bedroom"
+      ],
+      "type": "hinged",
+      "swing": "into_master_bedroom",
+      "state_for_planning": "fully_open"
+    },
+    {
+      "id": "d03",
+      "opening_start": [
+        4.74,
+        2.64
+      ],
+      "opening_end": [
+        5.53,
+        2.64
+      ],
+      "clear_width_m": 0.79,
+      "connects": [
+        "master_bedroom",
+        "master_bathroom"
+      ],
+      "type": "hinged",
+      "swing": "into_master_bathroom",
+      "state_for_planning": "fully_open"
+    },
+    {
+      "id": "d04",
+      "opening_start": [
+        6.75,
+        2.64
+      ],
+      "opening_end": [
+        7.68,
+        2.64
+      ],
+      "clear_width_m": 0.93,
+      "connects": [
+        "living_room",
+        "shared_bathroom_vanity"
+      ],
+      "type": "open_passage",
+      "swing": "none",
+      "state_for_planning": "fully_open"
+    },
+    {
+      "id": "d05",
+      "opening_start": [
+        7.82,
+        1.87
+      ],
+      "opening_end": [
+        7.82,
+        2.64
+      ],
+      "clear_width_m": 0.69,
+      "connects": [
+        "shared_bathroom_vanity",
+        "shared_bathroom_toilet_shower"
+      ],
+      "type": "sliding",
+      "swing": "none",
+      "state_for_planning": "fully_open"
+    },
+    {
+      "id": "d06",
+      "opening_start": [
+        9.04,
+        2.64
+      ],
+      "opening_end": [
+        9.04,
+        3.73
+      ],
+      "clear_width_m": 0.87,
+      "connects": [
+        "living_room",
+        "childrens_bedroom"
+      ],
+      "type": "hinged",
+      "swing": "into_childrens_bedroom",
+      "state_for_planning": "fully_open"
+    },
+    {
+      "id": "d07",
+      "opening_start": [
+        9.0,
+        4.72
+      ],
+      "opening_end": [
+        9.0,
+        6.45
+      ],
+      "clear_width_m": 0.74,
+      "connects": [
+        "living_room",
+        "kitchen"
+      ],
+      "type": "sliding",
+      "swing": "none",
+      "state_for_planning": "fully_open"
+    },
+    {
+      "id": "d08",
+      "opening_start": [
+        9.5,
+        6.65
+      ],
+      "opening_end": [
+        10.32,
+        6.65
+      ],
+      "clear_width_m": 0.82,
+      "connects": [
+        "kitchen",
+        "utility_balcony"
+      ],
+      "type": "open_passage",
+      "swing": "none",
+      "state_for_planning": "fully_open"
+    },
+    {
+      "id": "d09",
+      "opening_start": [
+        2.31,
+        4.35
+      ],
+      "opening_end": [
+        2.31,
+        7.03
+      ],
+      "clear_width_m": 2.68,
+      "connects": [
+        "living_room",
+        "viewing_balcony"
+      ],
+      "type": "open_passage",
+      "swing": "none",
+      "state_for_planning": "fully_open"
+    },
+    {
+      "id": "d10",
+      "opening_start": [
+        4.49,
+        7.86
+      ],
+      "opening_end": [
+        5.24,
+        7.86
+      ],
+      "clear_width_m": 0.75,
+      "connects": [
+        "living_room",
+        "second_bedroom"
+      ],
+      "type": "hinged",
+      "swing": "into_second_bedroom",
+      "state_for_planning": "fully_open"
+    }
+  ],
+  "validation_notes": [
+    "原点为户型左上角外墙中心线交点。坐标由 PDF 图像描绘并按标注总尺寸换算，保留到 0.01 m。墙和门洞在相接处共用端点。",
+    "墙体简化为零厚度线段。外窗和阳台外沿按封闭边界处理。无门扇或滑轨符号的通口用 open_passage 表示。",
+    "living_room 表示相通的客厅、餐厅和玄关。墙线与门洞线合并后形成 10 个闭合空间，门洞仍单列在 doors 中。",
+    "门洞位置和净宽均为图上估算。opening_start 与 opening_end 表示连接墙线的门洞范围，clear_width_m 表示图示可通行宽度。厨房推拉门按图中未被门扇占据的宽度估算。"
+  ],
+  "areas": [
+    {
+      "id": "outside",
+      "name": "入户门外",
+      "point": [
+        8.3,
+        10.6
+      ]
+    },
+    {
+      "id": "master_bedroom",
+      "name": "主卧",
+      "point": [
+        2.14,
+        1.32
+      ]
+    },
+    {
+      "id": "master_bathroom",
+      "name": "主卫",
+      "point": [
+        5.57,
+        1.36
+      ]
+    },
+    {
+      "id": "shared_bathroom_vanity",
+      "name": "洗漱",
+      "point": [
+        7.19,
+        1.46
+      ]
+    },
+    {
+      "id": "shared_bathroom_toilet_shower",
+      "name": "厕浴",
+      "point": [
+        8.45,
+        1.46
+      ]
+    },
+    {
+      "id": "childrens_bedroom",
+      "name": "儿童房",
+      "point": [
+        10.96,
+        2.23
+      ]
+    },
+    {
+      "id": "living_room",
+      "name": "客餐厅",
+      "point": [
+        4.05,
+        5.6
+      ]
+    },
+    {
+      "id": "viewing_balcony",
+      "name": "景观阳台",
+      "point": [
+        1.47,
+        5.7
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": "厨房",
+      "point": [
+        10.03,
+        5.16
+      ]
+    },
+    {
+      "id": "utility_balcony",
+      "name": "生活阳台",
+      "point": [
+        10.23,
+        7.28
+      ]
+    },
+    {
+      "id": "second_bedroom",
+      "name": "次卧",
+      "point": [
+        3.38,
+        9.26
+      ]
+    }
+  ]
+}

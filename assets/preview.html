@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>户型与家具预览</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f6f9;
+      --ink: #15243b;
+      --muted: #526176;
+      --border: #c7d0dc;
+      --rule: #e1e6ee;
+      --blue: #225fd0;
+      --teal: #11796f;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      background: var(--page);
+      color: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(100% - 48px, 1220px); margin: auto; padding: 26px 0 38px; }
+    header { margin: 0 0 22px; }
+    h1 { margin: 0 0 7px; font-size: clamp(28px, 4.4vw, 46px); line-height: 1.16; }
+    header p, .muted { margin: 0; color: var(--muted); }
+    h2 { font-size: 23px; margin: 0 0 12px; }
+    section + section { margin-top: 26px; }
+    .panel, .furniture { border: 1px solid var(--border); border-radius: 14px; background: white; overflow: hidden; }
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0; padding: 13px 18px;
+      border-bottom: 1px solid var(--border); list-style: none; font-size: 13px;
+    }
+    .legend li { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+    .sample { width: 22px; border-top: 3px solid var(--ink); }
+    .sample.hinged { border-color: var(--blue); }
+    .sample.sliding { border-color: var(--blue); border-top-style: dashed; }
+    .sample.passage { border-color: var(--teal); border-top-style: dotted; }
+    .plan-layout { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(260px, 1fr); }
+    .plan {
+      display: grid; place-items: center; min-width: 0; margin: 0;
+      background: linear-gradient(to right, #e8edf4 1px, transparent 1px),
+        linear-gradient(to bottom, #e8edf4 1px, #f9fbfd 1px);
+      background-size: 22px 22px;
+    }
+    .plan svg { display: block; width: 100%; max-height: 560px; }
+    .plan .wall, .plan .opening, .plan .obstacle { vector-effect: non-scaling-stroke; }
+    .wall { stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+    .opening { stroke: var(--blue); stroke-width: 2.7; }
+    .opening.sliding { stroke-dasharray: 6 4; }
+    .opening.passage { stroke: var(--teal); stroke-dasharray: 1 4; stroke-linecap: round; }
+    .obstacle { fill: #e3e8f0; stroke: #68788b; }
+    .room {
+      fill: var(--ink); font-weight: 650; text-anchor: middle; dominant-baseline: central;
+      paint-order: stroke; stroke: #f9fbfd; stroke-width: .18em;
+    }
+    aside { padding: 16px; border-left: 1px solid var(--border); }
+    aside h3 { margin: 0 0 9px; font-size: 17px; }
+    .doors { max-height: 500px; overflow: auto; margin: 0; padding: 0; list-style: none; }
+    .doors li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 9px; padding: 8px 0; border-top: 1px solid var(--rule); font-size: 13px; }
+    .doors small, .key { display: block; color: var(--muted); }
+    .doors strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .notes { margin: 9px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .recommendation { margin: 0 0 12px; font-size: 14px; }
+    .furniture + .furniture { margin-top: 12px; }
+    .item-title { padding: 15px 18px 12px; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+    .item-title h3 { margin: 0 0 4px; font-size: 18px; }
+    .item-title p { font-size: 13px; }
+    .dimensions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr)); }
+    .dimension { min-width: 0; padding: 11px 18px; }
+    .dimension + .dimension { border-left: 1px solid var(--rule); }
+    .dimension h4 { margin: 0 0 2px; font-size: 14px; }
+    .dimension svg { display: block; margin: auto; width: 130px; max-width: 100%; }
+    .dimension polygon { stroke-width: 1.2; stroke-linejoin: round; }
+    .product polygon { stroke: var(--blue); }
+    .product .top { fill: #eef4ff; }
+    .product .front { fill: #dfeafe; }
+    .product .side { fill: #c5d9fa; }
+    .package polygon { stroke: var(--teal); }
+    .package .top { fill: #eaf7f4; }
+    .package .front { fill: #d9f0eb; }
+    .package .side { fill: #bce5dc; }
+    .dimension dl { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px 17px; margin: 0; font-size: 13px; }
+    .dimension dl div { display: flex; gap: 5px; }
+    dt { color: var(--muted); }
+    dd { margin: 0; font-weight: 650; }
+    .advice { padding: 12px 18px; border-top: 1px solid var(--rule); background: #f8faff; font-size: 14px; line-height: 1.6; }
+    .advice p { margin: 3px 0 0; }
+    @media (max-width: 760px) {
+      main { width: calc(100% - 28px); padding-top: 18px; }
+      .plan-layout { grid-template-columns: minmax(0, 1fr); }
+      aside { border-left: 0; border-top: 1px solid var(--border); }
+    }
+    @media (max-width: 430px) {
+      .dimensions { grid-template-columns: minmax(0, 1fr); }
+      .dimension + .dimension { border-left: 0; border-top: 1px solid var(--rule); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1>户型与家具预览</h1><p>@@ROUTE@@</p></header>
+    <section aria-labelledby="floor-title">
+      <h2 id="floor-title">户型平面图</h2>
+      <div class="panel">
+        <ul class="legend" aria-label="图例">
+          <li><span class="sample" aria-hidden="true"></span>墙线</li>
+          <li><span class="sample hinged" aria-hidden="true"></span>平开门</li>
+          <li><span class="sample sliding" aria-hidden="true"></span>推拉门</li>
+          <li><span class="sample passage" aria-hidden="true"></span>通口</li>
+        </ul>
+        <div class="plan-layout">
+          <figure class="plan">@@DRAWING@@</figure>
+          <aside aria-labelledby="door-title"><h3 id="door-title">门洞与通口</h3><ul class="doors">@@ROWS@@</ul></aside>
+        </div>
+      </div>
+      <p class="notes">@@NOTES@@</p>
+    </section>
+    <section aria-labelledby="item-title">
+      <h2 id="item-title">家具与包装尺寸</h2>
+      @@RECOMMENDATION@@
+      @@ITEMS@@
+      <p class="notes">同款产品与包装按同一比例绘制。门宽初筛按外廓尺寸计算，转弯可行性需通过路线碰撞检查。</p>
+    </section>
+  </main>
+</body>
+</html>

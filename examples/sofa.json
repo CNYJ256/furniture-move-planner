@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "file": "sofa.pdf",
+    "page": 1
+  },
+  "dimension_unit": "cm",
+  "items": [
+    {
+      "sku": "31252",
+      "brand": "ercol",
+      "name": "MARINELLO SMALL SOFA",
+      "product_dimensions": {
+        "width": 175,
+        "depth": 98,
+        "height": 89
+      },
+      "package_dimensions": {
+        "width": 102,
+        "length": 179,
+        "height": 75
+      }
+    }
+  ]
+}

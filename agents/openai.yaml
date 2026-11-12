@@ -1,0 +1,4 @@
+interface:
+  display_name: "家具搬运规划"
+  short_description: "Floor plan, furniture fit and moving animation"
+  default_prompt: "用 $furniture-move-planner 解析户型图和多份家具资料，给出预览和建议，等我选好家具后生成搬运动画。"

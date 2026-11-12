@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "source": {"file": "合成示例，非实际产品"},
+  "dimension_unit": "cm",
+  "items": [
+    {
+      "sku": "DEMO-WIDE",
+      "name": "宽体双人沙发（合成示例）",
+      "product_dimensions": {"width": 190, "depth": 107, "height": 97},
+      "package_dimensions": {"width": 114, "length": 194, "height": 103}
+    }
+  ]
+}
