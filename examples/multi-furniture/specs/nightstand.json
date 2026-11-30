@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "dimension_unit": "cm",
+  "source": {
+    "file": "sources/nightstand.html",
+    "url": "https://www.ikea.com/gb/en/p/nordkisa-bedside-table-bamboo-60447677/",
+    "assembly_file": "sources/nightstand-assembly.pdf"
+  },
+  "items": [
+    {
+      "sku": "604.476.77",
+      "name": "NORDKISA 床头柜",
+      "brand": "IKEA",
+      "product_dimensions": {
+        "width": 40.0,
+        "depth": 40.0,
+        "height": 67.0
+      },
+      "package_dimensions": {
+        "width": 41.0,
+        "height": 10.0,
+        "length": 75.0
+      },
+      "package_weight_kg": 8.71
+    }
+  ]
+}

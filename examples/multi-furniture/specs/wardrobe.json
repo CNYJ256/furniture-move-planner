@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "dimension_unit": "cm",
+  "source": {
+    "file": "sources/wardrobe.html",
+    "url": "https://www.ikea.com/gb/en/p/nordkisa-open-wardrobe-with-sliding-door-bamboo-30439476/",
+    "assembly_file": "sources/wardrobe-assembly.pdf"
+  },
+  "items": [
+    {
+      "sku": "304.394.76",
+      "name": "NORDKISA 移门衣柜",
+      "brand": "IKEA",
+      "product_dimensions": {
+        "width": 120.0,
+        "depth": 47.0,
+        "height": 123.0
+      },
+      "package_dimensions": {
+        "width": 53.0,
+        "height": 16.0,
+        "length": 133.0
+      },
+      "package_weight_kg": 33.41
+    }
+  ]
+}

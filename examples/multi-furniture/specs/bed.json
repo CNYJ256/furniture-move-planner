@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "dimension_unit": "cm",
+  "source": {
+    "file": "sources/bed.html",
+    "url": "https://www.ikea.com/gb/en/p/vevelstad-bed-frame-white-20506391/",
+    "assembly_file": "sources/bed-assembly.pdf"
+  },
+  "items": [
+    {
+      "sku": "205.063.91",
+      "name": "VEVELSTAD 双人床架",
+      "brand": "IKEA",
+      "product_dimensions": {
+        "height": 27.0,
+        "length": 207.0,
+        "width": 156.0
+      },
+      "package_dimensions": {
+        "width": 35.0,
+        "height": 8.0,
+        "length": 213.0
+      },
+      "package_weight_kg": 29.97
+    }
+  ]
+}

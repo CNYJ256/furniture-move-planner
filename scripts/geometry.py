@@ -7,6 +7,7 @@ import numpy as np
 from shapely import contains_xy
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import polygonize_full, unary_union
+from walls import wall_shapes
 
 EPSILON = 1e-8
 
@@ -56,19 +57,16 @@ class Model:
             self.area_chain.append(second)
 
         allowed = {door["id"] for door in doors}
-        barriers = list(walls)
-        for door, opening in zip(floor["doors"], openings):
-            if door["id"] not in allowed:
-                barriers.append(opening)
-                continue
-            a, b = list(opening.coords)
-            for start, end in ((a, door["clear_start"]), (door["clear_end"], b)):
-                if math.dist(start, end) > EPSILON:
-                    barriers.append(LineString([start, end]))
+        barriers = [opening for door, opening in zip(floor["doors"], openings) if door["id"] not in allowed]
 
         self.obstacles = [Polygon(obstacle["polygon"]) for obstacle in floor.get("obstacles", [])]
         if any(not obstacle.is_valid or obstacle.area <= 0 for obstacle in self.obstacles):
             raise ValueError("Each obstacle must be a valid polygon with nonzero area.")
+        for shape in wall_shapes(floor):
+            if len(shape) == 2:
+                barriers.append(LineString(shape))
+            else:
+                self.obstacles.append(Polygon(shape))
         self.segments = [list(line.coords) for line in barriers]
         for obstacle in self.obstacles:
             ring = list(obstacle.exterior.coords)

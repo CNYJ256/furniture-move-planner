@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多家具进场与摆放 · @@TITLE@@</title><style>@@CSS@@
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--border)}
+.legendkey{display:inline-flex;align-items:center;gap:6px;color:#4d5c52;font-size:13px}.sw{width:14px;height:9px;background:#dd9a57;border:1px solid #98572e;border-radius:2px}
+figure{background:#faf9f4}#plan{width:100%;height:min(53vw,575px);max-height:65vh;aspect-ratio:auto;min-height:320px}
+.layout{grid-template-columns:minmax(0,2.05fr) minmax(265px,1fr)}aside{padding:18px 19px}.control.primary{background:#315d4b;border-color:#315d4b}
+.stages{max-height:none}.stage-button{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:8px 6px}.stage-button[aria-current="step"]{color:#305a48;background:#e8efe4}
+.stage-button small{color:#657369;font-size:12px}.sum{font-size:14px;line-height:1.65;margin:0 0 12px}.stat{font-size:20px;margin:9px 0 1px;font-weight:650;color:#345947}
+.status{line-height:1.6;font-size:14px;margin:12px 0 5px;min-height:44px}.pack{fill:#f9c78d;stroke:#a15e33;stroke-width:.026}
+.done-list{color:#53645b;font-size:13px;line-height:1.65}.controls{grid-template-columns:auto minmax(50px,1fr) auto auto}.timer{min-width:7.6ch}
+.roomname{pointer-events:none}.furn{pointer-events:none}.note{margin-top:12px}
+@media(max-width:870px){.layout{grid-template-columns:1fr}#plan{height:60vw;min-height:270px}.toolbar{flex-wrap:wrap}.stages{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.controls{padding:8px}.timer{font-size:12px}}
+</style></head><body><main>
+<header class="headrow"><div><h1>多家具进场与摆放</h1><p>@@SUMMARY@@</p></div><a href="preview.html" class="viewbtn">查看方案与规格 ↗</a></header>
+<section class="viewer" aria-label="家具搬入和摆放动画"><div class="layout"><div>
+<div class="toolbar"><div class="quick"><button id="whole" class="viewbtn">全屋</button><button id="bedroom" class="viewbtn">@@FOCUS@@放大</button></div><span class="legendkey"><i class="sw"></i>在搬外廓　·　虚线为本件路线</span></div>
+<figure><svg id="plan" viewBox="@@ZOOM@@" role="img" aria-label="墙体、已摆家具和当前搬运物的等比例平面图">@@DEFS@@<g class="interior-scene">@@FLOOR@@
+<g id="settled"></g><polyline id="trail" fill="none" stroke="#48816c" stroke-width=".033" stroke-dasharray=".07 .07"/>
+<g id="target"></g><g id="moving"></g></g><g id="dimensions">@@DIMS@@</g></svg></figure>
+<div class="controls"><button id="play" class="control primary" type="button">播放搬入</button><input id="seek" type="range" min="0" step=".01" value="0" aria-label="搬运动画进度"><span id="clock" class="timer"></span><button id="final" class="control" type="button">最终布置</button></div>
+</div><aside><h2 id="stage-title">最终布置</h2><p id="spec" class="sum"></p>
+<ol id="stages" class="stages" aria-label="选择搬运步骤"></ol>
+<p id="reason" class="status" aria-live="polite"></p><p id="stat" class="stat"></p><p id="detail" class="done-list"></p></aside>
+</div></section><p class="note">@@NOTES@@</p></main>
+<script id="multi-route" type="application/json">@@DATA@@</script><script>
+const overview=@@OVERVIEW@@;
+const stages=JSON.parse(document.querySelector('#multi-route').textContent);
+const $=id=>document.getElementById(id);
+let total=0;
+for(const s of stages){s.start=total;total+=s.seconds}
+let time=total, playing=false, frame=0, previous=null, current=-2, room=true;
+const transform=p=>'translate('+p[0]+' '+p[1]+') rotate('+p[2]+')';
+function icon(s){return '<g transform="'+transform(s.position)+'">'+s.drawing+'</g>'}
+function setView(close){room=close;$('plan').classList.toggle('zoomed',close);$('plan').setAttribute('viewBox',close?'@@ZOOM@@':'@@EXT@@');$('whole').setAttribute('aria-pressed',!close);$('bedroom').setAttribute('aria-pressed',close)}
+function clock(t){const n=Math.floor(t);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
+function mode(s){return s.form==='product'?'成品':'包装'}
+const buttons=stages.map((s,i)=>{
+ const li=document.createElement('li'), b=document.createElement('button');
+ b.type='button';b.className='stage-button';
+ const label=document.createElement('span'), detail=document.createElement('small');
+ label.textContent=(i+1)+'　'+s.name;detail.textContent=mode(s)+' · '+s.room_label;b.append(label,detail);
+ b.onclick=()=>{pause();setView(false);draw(s.start)};li.append(b);$('stages').append(li);return b;
+});
+function updatePanel(index){
+ buttons.forEach((b,i)=>{if(i===index)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ const ended=index===stages.length;
+ $('settled').innerHTML=stages.slice(0,index).map(icon).join('');
+ $('dimensions').style.display=ended?'':'none';
+ if(ended){
+  $('moving').innerHTML='';$('target').innerHTML='';$('trail').setAttribute('points','');
+  $('stage-title').textContent='最终布置';$('spec').textContent=overview.summary;
+  $('reason').textContent=overview.design;
+  $('stat').textContent=overview.measurements;$('detail').textContent=overview.detail;return;
+ }
+ const s=stages[index], c=s.pose;
+ $('stage-title').textContent=(index+1)+' / '+stages.length+'　'+s.name;
+ $('spec').textContent=s.model+' · '+s.sku;
+ $('reason').textContent=s.reason;
+ const cm=Math.floor(s.minimum_clearance_m*1000)/10;
+ $('stat').textContent='全程间距 ≥ '+cm.toFixed(1)+' cm';
+ $('detail').textContent=mode(s)+'占地 '+c.length.toFixed(2)+' × '+c.width.toFixed(2)+' m，高 '+c.vertical_height.toFixed(2)+' m。此前就位 '+index+' 件，均参与本段碰撞计算。';
+ $('target').innerHTML='<polygon points="'+s.polygon.map(p=>p.join(',')).join(' ')+'" fill="#e2ead7" fill-opacity=".50" stroke="#739779" stroke-width=".018" stroke-dasharray=".055 .045"/>';
+ $('trail').setAttribute('points',s.frames.map(p=>p[0]+','+p[1]).join(' '));
+ const box='<rect class="pack" x="'+(-c.length/2)+'" y="'+(-c.width/2)+'" width="'+c.length+'" height="'+c.width+'" rx=".016"/><path d="M'+(-c.length*.31)+' 0h'+(c.length*.62)+'" stroke="#ac683d" stroke-width=".022"/>';
+ const product='<rect x="'+(-c.length/2)+'" y="'+(-c.width/2)+'" width="'+c.length+'" height="'+c.width+'" fill="#e5a966" stroke="#a15e33" stroke-width=".022"/>'+s.carry_drawing;
+ $('moving').innerHTML='<g id="active-shape">'+(s.form==='product'?product:box)+'</g><g id="assembled">'+icon(s)+'</g>';
+}
+function draw(t){
+ time=Math.min(total,Math.max(0,t));const index=time>=total?stages.length:stages.findIndex(s=>time<s.start+s.seconds);
+ if(index!==current){current=index;updatePanel(index)}
+ if(index<stages.length){const s=stages[index],local=time-s.start, fs=s.frames, end=fs.at(-1)[3];
+  const j=fs.findIndex(p=>p[3]>=local);let pose=fs.at(-1);
+  if(j>0){const a=fs[j-1],b=fs[j],r=(local-a[3])/(b[3]-a[3]);pose=a.slice(0,3).map((v,n)=>v+(b[n]-v)*r)}
+  else if(j===0){pose=fs[0]}
+  const blend=Math.min(1,Math.max(0,(local-end)/.9));
+  $('active-shape').setAttribute('transform',transform(pose));$('active-shape').setAttribute('opacity',1-blend);$('assembled').setAttribute('opacity',blend);
+ }
+ $('seek').value=time;$('clock').textContent=clock(time)+' / '+clock(total);
+ $('play').textContent=playing?'暂停':time>=total?'播放搬入':'播放';
+}
+function pause(){playing=false;cancelAnimationFrame(frame);previous=null;$('play').textContent=time>=total?'播放搬入':'播放'}
+function tick(now){if(!playing)return;const delta=previous===null?0:(now-previous)/1000;previous=now;draw(time+delta);if(time>=total){pause();setView(true)}else frame=requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(playing){pause();return}if(time>=total){setView(false);draw(0)}playing=true;previous=null;frame=requestAnimationFrame(tick)};
+$('final').onclick=()=>{pause();setView(true);draw(total)};
+$('whole').onclick=()=>setView(false);$('bedroom').onclick=()=>setView(true);
+$('seek').max=total;$('seek').oninput=e=>{pause();if(time>=total)setView(false);draw(Number(e.target.value))};
+setView(true);draw(total);
+</script></body></html>

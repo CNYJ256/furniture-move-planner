@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "dimension_unit": "cm",
+  "source": {
+    "file": "sources/chair.html",
+    "url": "https://www.ikea.com/gb/en/p/froeset-easy-chair-white-stained-oak-veneer-80425641/",
+    "assembly_file": "sources/chair-assembly.pdf"
+  },
+  "items": [
+    {
+      "sku": "804.256.41",
+      "name": "FRÖSET 阅读椅",
+      "brand": "IKEA",
+      "product_dimensions": {
+        "width": 59.0,
+        "depth": 57.0,
+        "height": 74.0
+      },
+      "package_dimensions": {
+        "width": 55.0,
+        "height": 13.0,
+        "length": 62.0
+      },
+      "package_weight_kg": 6.65
+    }
+  ]
+}

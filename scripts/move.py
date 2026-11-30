@@ -42,8 +42,6 @@ def load_floor(path):
     for wall in floor["walls"]:
         if point(wall["start"]) == point(wall["end"]):
             raise ValueError(f"Zero-length wall: {wall['id']}")
-        if wall.get("thickness_m", 0) != 0:
-            raise ValueError("Use zero-thickness boundary lines. Trace the exposed faces if wall thickness matters.")
     metric = floor["coordinate_system"]["unit"] == "m"
     for door in floor["doors"]:
         a, b = point(door["opening_start"]), point(door["opening_end"])
@@ -197,7 +195,9 @@ def advise(item, args, path, unavailable):
             valid = [pose for pose in poses(dimensions, item["unit"], args.upright, args.max_height)
                      if width - pose["width"] > 2 * args.clearance + 1e-8]
             if valid:
-                selected.append({"piece": piece, **min(valid, key=lambda pose: (pose["width"], pose["axis"] != "height"))})
+                # For equally narrow side poses, the shorter footprint needs less turning space.
+                best_pose = min(valid, key=lambda pose: (pose["width"], pose["axis"] != "height", pose["length"]))
+                selected.append({"piece": piece, **best_pose})
         if len(selected) == len(pieces):
             choices.append({"form": form, "pieces": selected,
                             "spare": min(width - pose["width"] for pose in selected)})

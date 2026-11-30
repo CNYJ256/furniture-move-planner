@@ -41,6 +41,7 @@
     #plan { display: block; width: 100%; aspect-ratio: 1.24; max-height: max(475px, calc(100svh - 237px)); }
     .wall, .door-line, .route-line, .cargo, .cargo-axis { vector-effect: non-scaling-stroke; }
     .wall { stroke: var(--ink); stroke-width: 2.1; stroke-linecap: round; }
+    .solid-wall { fill: var(--ink); }
     .door-line { stroke: #8b9bad; stroke-width: 1.4; stroke-dasharray: 3 3; }
     .door-line.active { stroke: var(--door); stroke-width: 3; stroke-dasharray: none; }
     .route-line { fill: none; stroke: var(--route); stroke-width: 2; stroke-dasharray: 4 5; }
@@ -110,7 +111,7 @@
       <div class="layout">
         <div>
           <ul class="legend" aria-label="图例">
-            <li><span class="sample" aria-hidden="true"></span>墙线</li>
+            <li><span class="sample" aria-hidden="true"></span>墙体</li>
             <li><span class="sample door" aria-hidden="true"></span>通行门洞</li>
             <li><span class="sample route" aria-hidden="true"></span>中心路线</li>
             <li><span class="sample box" aria-hidden="true"></span>搬运外廓</li>
@@ -126,7 +127,7 @@
               </defs>
               <rect id="grid-field" fill="url(#grid)"/>
               <g id="obstacles"></g>
-              <g id="walls"></g>
+              <g id="walls">@@WALLS@@</g>
               <g id="door-lines"></g>
               <g id="room-labels"></g>
               <polyline id="route-line" class="route-line"/>
@@ -156,7 +157,7 @@
         </aside>
       </div>
     </section>
-    <p class="note">动画按零厚度墙线、所经门扇全开及图中已知障碍物计算。净开口位置未知时按几何门洞居中。实际尺寸、门框与门扇突出、搬运人手空间和可用高度以现场为准。</p>
+    <p class="note">动画按户型记录的墙厚、门洞净宽与障碍物计算，所经门扇全开。搬运人手空间和通道净高以现场为准。@@NOTES@@</p>
     <noscript><p>请启用 JavaScript 以播放搬运动画。</p></noscript>
   </main>
   <script type="application/json" id="route-data">
@@ -191,20 +192,12 @@
         points: obstacle.polygon.map(point => point.join(",")).join(" "), class: "obstacle",
       });
     }
-    for (const wall of route.floorplan.walls) addLine("walls", wall.start, wall.end, "wall");
 
     const passable = new Map(route.doors.map(door => [door.id, door]));
     for (const door of route.floorplan.doors) {
       const opening = passable.get(door.id);
       if (opening) {
         addLine("door-lines", opening.clear_start, opening.clear_end, "door-line active");
-        if (door.clear_width_m + .001 < Math.hypot(
-          door.opening_end[0] - door.opening_start[0],
-          door.opening_end[1] - door.opening_start[1],
-        )) {
-          addLine("walls", door.opening_start, opening.clear_start, "wall");
-          addLine("walls", opening.clear_end, door.opening_end, "wall");
-        }
       } else {
         addLine("door-lines", door.opening_start, door.opening_end, "door-line");
       }

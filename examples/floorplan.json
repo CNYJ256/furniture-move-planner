@@ -19,7 +19,7 @@
         4.62,
         0.0
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w02",
@@ -31,7 +31,7 @@
         6.57,
         0.0
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w03",
@@ -43,7 +43,7 @@
         6.57,
         0.8
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w04",
@@ -55,7 +55,7 @@
         7.82,
         0.8
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w05",
@@ -67,7 +67,7 @@
         9.04,
         0.8
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w06",
@@ -79,7 +79,7 @@
         13.02,
         0.8
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w07",
@@ -91,7 +91,7 @@
         13.02,
         3.73
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w08",
@@ -103,7 +103,7 @@
         11.11,
         3.73
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w09",
@@ -115,7 +115,7 @@
         11.11,
         6.65
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w10",
@@ -127,7 +127,7 @@
         11.11,
         7.92
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w11",
@@ -139,7 +139,7 @@
         9.36,
         7.92
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w12",
@@ -151,7 +151,7 @@
         9.36,
         6.65
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w13",
@@ -163,7 +163,7 @@
         9.0,
         6.65
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w14",
@@ -175,7 +175,7 @@
         7.08,
         6.65
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w15",
@@ -187,7 +187,7 @@
         7.08,
         9.22
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w16",
@@ -199,7 +199,7 @@
         7.08,
         10.41
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w17",
@@ -211,7 +211,7 @@
         5.31,
         10.41
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w18",
@@ -223,7 +223,7 @@
         5.31,
         10.9
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w19",
@@ -235,7 +235,7 @@
         1.58,
         10.9
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w20",
@@ -247,7 +247,7 @@
         1.58,
         7.86
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w21",
@@ -259,7 +259,8 @@
         0.64,
         7.86
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.1,
+      "kind": "balcony_edge"
     },
     {
       "id": "w22",
@@ -271,7 +272,8 @@
         0.64,
         3.73
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.1,
+      "kind": "balcony_edge"
     },
     {
       "id": "w23",
@@ -283,7 +285,7 @@
         0.0,
         3.73
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.22
     },
     {
       "id": "w24",
@@ -295,7 +297,7 @@
         0.0,
         0.0
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w25",
@@ -307,7 +309,7 @@
         2.31,
         3.73
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.22
     },
     {
       "id": "w26",
@@ -319,7 +321,7 @@
         5.77,
         3.73
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.22
     },
     {
       "id": "w27",
@@ -331,7 +333,7 @@
         4.62,
         2.64
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.12
     },
     {
       "id": "w28",
@@ -343,7 +345,7 @@
         4.74,
         2.64
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.12
     },
     {
       "id": "w29",
@@ -355,7 +357,7 @@
         5.77,
         2.64
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.12
     },
     {
       "id": "w30",
@@ -367,7 +369,7 @@
         6.57,
         2.64
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.12
     },
     {
       "id": "w31",
@@ -379,7 +381,7 @@
         6.57,
         0.8
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w32",
@@ -391,7 +393,7 @@
         6.75,
         2.64
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.12
     },
     {
       "id": "w33",
@@ -403,7 +405,7 @@
         7.82,
         2.64
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.12
     },
     {
       "id": "w34",
@@ -415,7 +417,7 @@
         9.04,
         2.64
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.12
     },
     {
       "id": "w35",
@@ -427,7 +429,7 @@
         9.04,
         0.8
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.12
     },
     {
       "id": "w36",
@@ -439,7 +441,8 @@
         7.82,
         1.87
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.12,
+      "kind": "sliding_partition"
     },
     {
       "id": "w37",
@@ -451,7 +454,7 @@
         9.04,
         3.73
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w38",
@@ -463,7 +466,7 @@
         11.11,
         3.73
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w39",
@@ -475,7 +478,7 @@
         9.0,
         4.72
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.12
     },
     {
       "id": "w40",
@@ -487,7 +490,7 @@
         9.0,
         6.65
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.12
     },
     {
       "id": "w41",
@@ -499,7 +502,7 @@
         9.5,
         6.65
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w42",
@@ -511,7 +514,7 @@
         11.11,
         6.65
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w43",
@@ -523,7 +526,7 @@
         2.31,
         4.35
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w44",
@@ -535,7 +538,7 @@
         2.31,
         7.86
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w45",
@@ -547,7 +550,7 @@
         2.31,
         7.86
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.24
     },
     {
       "id": "w46",
@@ -559,7 +562,7 @@
         4.49,
         7.86
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.12
     },
     {
       "id": "w47",
@@ -571,7 +574,7 @@
         5.31,
         7.86
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.12
     },
     {
       "id": "w48",
@@ -583,7 +586,7 @@
         5.31,
         10.41
       ],
-      "thickness_m": 0.0
+      "thickness_m": 0.12
     }
   ],
   "doors": [
@@ -604,7 +607,8 @@
       ],
       "type": "hinged",
       "swing": "into_living_room",
-      "state_for_planning": "fully_open"
+      "state_for_planning": "fully_open",
+      "wall_thickness_m": 0.24
     },
     {
       "id": "d02",
@@ -623,7 +627,8 @@
       ],
       "type": "hinged",
       "swing": "into_master_bedroom",
-      "state_for_planning": "fully_open"
+      "state_for_planning": "fully_open",
+      "wall_thickness_m": 0.22
     },
     {
       "id": "d03",
@@ -642,7 +647,8 @@
       ],
       "type": "hinged",
       "swing": "into_master_bathroom",
-      "state_for_planning": "fully_open"
+      "state_for_planning": "fully_open",
+      "wall_thickness_m": 0.12
     },
     {
       "id": "d04",
@@ -661,7 +667,8 @@
       ],
       "type": "open_passage",
       "swing": "none",
-      "state_for_planning": "fully_open"
+      "state_for_planning": "fully_open",
+      "wall_thickness_m": 0.12
     },
     {
       "id": "d05",
@@ -680,7 +687,8 @@
       ],
       "type": "sliding",
       "swing": "none",
-      "state_for_planning": "fully_open"
+      "state_for_planning": "fully_open",
+      "wall_thickness_m": 0.08
     },
     {
       "id": "d06",
@@ -699,7 +707,8 @@
       ],
       "type": "hinged",
       "swing": "into_childrens_bedroom",
-      "state_for_planning": "fully_open"
+      "state_for_planning": "fully_open",
+      "wall_thickness_m": 0.12
     },
     {
       "id": "d07",
@@ -718,7 +727,8 @@
       ],
       "type": "sliding",
       "swing": "none",
-      "state_for_planning": "fully_open"
+      "state_for_planning": "fully_open",
+      "wall_thickness_m": 0.12
     },
     {
       "id": "d08",
@@ -737,7 +747,8 @@
       ],
       "type": "open_passage",
       "swing": "none",
-      "state_for_planning": "fully_open"
+      "state_for_planning": "fully_open",
+      "wall_thickness_m": 0.24
     },
     {
       "id": "d09",
@@ -756,7 +767,8 @@
       ],
       "type": "open_passage",
       "swing": "none",
-      "state_for_planning": "fully_open"
+      "state_for_planning": "fully_open",
+      "wall_thickness_m": 0.24
     },
     {
       "id": "d10",
@@ -775,12 +787,13 @@
       ],
       "type": "hinged",
       "swing": "into_second_bedroom",
-      "state_for_planning": "fully_open"
+      "state_for_planning": "fully_open",
+      "wall_thickness_m": 0.12
     }
   ],
   "validation_notes": [
     "原点为户型左上角外墙中心线交点。坐标由 PDF 图像描绘并按标注总尺寸换算，保留到 0.01 m。墙和门洞在相接处共用端点。",
-    "墙体简化为零厚度线段。外窗和阳台外沿按封闭边界处理。无门扇或滑轨符号的通口用 open_passage 表示。",
+    "示例采用图中 0.24、0.22、0.12 m 尺寸链及邻近同类墙段估算全厚；窗墙段沿墙带建模，阳台栏边按图估宽 0.10 m、厕浴滑隔断按 0.12 m 建模。门垛按门洞所在墙厚取值。",
     "living_room 表示相通的客厅、餐厅和玄关。墙线与门洞线合并后形成 10 个闭合空间，门洞仍单列在 doors 中。",
     "门洞位置和净宽均为图上估算。opening_start 与 opening_end 表示连接墙线的门洞范围，clear_width_m 表示图示可通行宽度。厨房推拉门按图中未被门扇占据的宽度估算。"
   ],

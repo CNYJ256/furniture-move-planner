@@ -1,0 +1,203 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多家具进场与摆放 · 主卧与客厅</title><style>
+    :root {
+      color-scheme: light;
+      --page: #f4f6f9;
+      --ink: #15243b;
+      --muted: #526176;
+      --border: #c7d0dc;
+      --rule: #e1e6ee;
+      --door: #225fd0;
+      --route: #11796f;
+      --box: #a84118;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      color: var(--ink);
+      background: var(--page);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(100% - 48px, 1320px); margin: auto; padding: 24px 0 22px; }
+    header { margin: 0 14px 20px; }
+    h1 { margin: 0 0 8px; font-size: clamp(30px, 4.2vw, 48px); line-height: 1.15; }
+    header p { margin: 0; color: var(--muted); font-size: clamp(14px, 1.7vw, 18px); }
+    .viewer { overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
+    .layout { display: grid; grid-template-columns: minmax(0, 2.65fr) minmax(280px, 1fr); }
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center;
+      min-height: 50px; margin: 0; padding: 10px 20px; list-style: none;
+      border-bottom: 1px solid var(--border); font-size: 13px;
+    }
+    .legend li { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+    .sample { width: 22px; border-top: 3px solid var(--ink); }
+    .sample.door { border-color: var(--door); }
+    .sample.route { border-color: var(--route); border-top-style: dashed; }
+    .sample.box { width: 17px; height: 10px; border: 1px solid var(--box); border-radius: 2px; background: #fbc391; }
+    figure { margin: 0; background: #f9fbfd; }
+    #plan { display: block; width: 100%; aspect-ratio: 1.24; max-height: max(475px, calc(100svh - 237px)); }
+    .wall, .door-line, .route-line, .cargo, .cargo-axis { vector-effect: non-scaling-stroke; }
+    .wall { stroke: var(--ink); stroke-width: 2.1; stroke-linecap: round; }
+    .solid-wall { fill: var(--ink); }
+    .door-line { stroke: #8b9bad; stroke-width: 1.4; stroke-dasharray: 3 3; }
+    .door-line.active { stroke: var(--door); stroke-width: 3; stroke-dasharray: none; }
+    .route-line { fill: none; stroke: var(--route); stroke-width: 2; stroke-dasharray: 4 5; }
+    .cargo { fill: #fbc391; stroke: var(--box); stroke-width: 2.1; }
+    .cargo-axis { stroke: var(--box); stroke-width: 1.5; }
+    .room {
+      fill: #5a6b80; text-anchor: middle;
+      dominant-baseline: middle; paint-order: stroke; stroke: white; stroke-width: .18em;
+    }
+    .obstacle { fill: #d8e1ec; stroke: #68788b; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+    .controls {
+      display: grid; grid-template-columns: auto auto minmax(40px, 1fr) 7.5ch;
+      align-items: center; gap: 10px;
+      border-top: 1px solid var(--border); padding: 12px 16px;
+    }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 2px solid var(--door); outline-offset: 2px; }
+    .control { min-height: 38px; border: 1px solid var(--border); border-radius: 7px; padding: 0 13px; color: var(--ink); background: #fff; font-size: 14px; }
+    .control.primary { border-color: var(--door); color: #fff; background: var(--door); min-width: 68px; }
+    .control:hover { filter: brightness(.96); }
+    input[type="range"] { width: 100%; margin: 0; accent-color: var(--door); cursor: pointer; }
+    .timer, .angle { font-variant-numeric: tabular-nums; }
+    .timer { text-align: right; font-size: 13px; color: var(--muted); }
+    aside { border-left: 1px solid var(--border); padding: 19px 17px; }
+    h2 { font-size: 20px; margin: 0 0 11px; }
+    .size { margin: 0 0 6px; font-size: clamp(20px, 2.5vw, 27px); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .secondary { margin: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .doors { margin: 0 0 19px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .doors div { border-block: 1px solid var(--rule); padding: 8px 0; }
+    dt { color: var(--muted); font-size: 13px; }
+    dd { margin: 3px 0 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .stages { max-height: 290px; overflow: auto; list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
+    .stages li { border-bottom: 1px solid var(--rule); }
+    .stage-button {
+      display: grid; grid-template-columns: 2ch minmax(0, 1fr) auto; gap: 8px;
+      width: 100%; min-height: 38px; padding: 7px 8px; align-items: center;
+      border: 0; background: transparent; color: var(--ink); text-align: left; font-size: 14px;
+    }
+    .stage-button:hover { background: #f4f7fc; }
+    .stage-button[aria-current="step"] { background: #eaf1ff; color: #174b9e; font-weight: 650; }
+    .stage-button span:last-child { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .stage-detail { min-height: 3em; margin: 12px 0 5px; line-height: 1.5; font-size: 14px; }
+    .angle { margin: 0; color: var(--muted); font-size: 13px; }
+    .note { margin: 12px 14px 0; font-size: 13px; color: var(--muted); line-height: 1.65; }
+    @media (max-width: 870px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      aside { border-top: 1px solid var(--border); border-left: 0; }
+      #plan { max-height: none; }
+    }
+    @media (max-width: 520px) {
+      main { width: calc(100% - 24px); padding-top: 18px; }
+      header, .note { margin-inline: 3px; }
+      .legend { padding-inline: 12px; gap: 8px 14px; }
+      .controls { padding: 10px; gap: 7px; }
+      .control { padding-inline: 9px; }
+      .control.primary { min-width: 52px; }
+    }
+  
+:root{--ink:#273c37;--teal:#356b58;--muted:#5a685f;--page:#f7f6f1;--border:#d4d8cf;background:var(--page);color:var(--ink);font-family:"Microsoft YaHei",system-ui,sans-serif}
+h1{letter-spacing:-.045em}h2{letter-spacing:-.025em}a{color:#325e50} main{max-width:1240px;margin:auto}
+.solid-wall{fill:#394741}.wall{stroke:#394741;stroke-width:2;vector-effect:non-scaling-stroke}
+.roomname{text-anchor:middle;fill:#849088;font-size:.154px;dominant-baseline:central}
+.zoomed .interior-scene{clip-path:url(#room-cut)}.nearby{display:none}.zoomed .nearby{display:block}
+.measure path{stroke:#487561;stroke-width:.012;fill:none}.measure text{font:600 .11px system-ui;fill:#305d48;paint-order:stroke;stroke:#f6f1e7;stroke-width:.032}
+.hero-plan{display:block;width:100%;height:auto;max-height:480px;background:#fcfaf5}
+.spread{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(245px,1fr);border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#fff}
+.editorial{padding:22px 26px;align-self:center}.editorial h3{font-size:23px;margin:0 0 12px}.editorial p{font-size:14px;line-height:1.75;margin:8px 0}
+.linkbtn,.viewbtn{display:inline-block;text-decoration:none;background:#315d4b;color:white;border:0;border-radius:6px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.viewbtn{background:#f3f4ef;color:#344b40}.viewbtn[aria-pressed="true"]{background:#d9e5d8}
+.headrow{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:14px}.headrow h1{margin:0 0 6px}
+.tech{font-size:13px;line-height:1.65;color:var(--muted)}.quick{display:flex;gap:8px;flex-wrap:wrap}
+.source-line{margin:6px 0 3px 0;font-size:13px}.source-line a{margin-right:14px}.source-line a:hover{text-decoration-thickness:2px}
+@media(max-width:780px){.spread{grid-template-columns:1fr}.editorial{padding:15px 18px}.headrow{align-items:flex-start;flex-direction:column}.roomname{font-size:.17px}}
+
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--border)}
+.legendkey{display:inline-flex;align-items:center;gap:6px;color:#4d5c52;font-size:13px}.sw{width:14px;height:9px;background:#dd9a57;border:1px solid #98572e;border-radius:2px}
+figure{background:#faf9f4}#plan{width:100%;height:min(53vw,575px);max-height:65vh;aspect-ratio:auto;min-height:320px}
+.layout{grid-template-columns:minmax(0,2.05fr) minmax(265px,1fr)}aside{padding:18px 19px}.control.primary{background:#315d4b;border-color:#315d4b}
+.stages{max-height:none}.stage-button{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:8px 6px}.stage-button[aria-current="step"]{color:#305a48;background:#e8efe4}
+.stage-button small{color:#657369;font-size:12px}.sum{font-size:14px;line-height:1.65;margin:0 0 12px}.stat{font-size:20px;margin:9px 0 1px;font-weight:650;color:#345947}
+.status{line-height:1.6;font-size:14px;margin:12px 0 5px;min-height:44px}.pack{fill:#f9c78d;stroke:#a15e33;stroke-width:.026}
+.done-list{color:#53645b;font-size:13px;line-height:1.65}.controls{grid-template-columns:auto minmax(50px,1fr) auto auto}.timer{min-width:7.6ch}
+.roomname{pointer-events:none}.furn{pointer-events:none}.note{margin-top:12px}
+@media(max-width:870px){.layout{grid-template-columns:1fr}#plan{height:60vw;min-height:270px}.toolbar{flex-wrap:wrap}.stages{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.controls{padding:8px}.timer{font-size:12px}}
+</style></head><body><main>
+<header class="headrow"><div><h1>多家具进场与摆放</h1><p>5 款家具 · 主卧 5 件，玄关 / 客餐厅 1 件</p></div><a href="preview.html" class="viewbtn">查看方案与规格 ↗</a></header>
+<section class="viewer" aria-label="家具搬入和摆放动画"><div class="layout"><div>
+<div class="toolbar"><div class="quick"><button id="whole" class="viewbtn">全屋</button><button id="bedroom" class="viewbtn">主卧放大</button></div><span class="legendkey"><i class="sw"></i>在搬外廓　·　虚线为本件路线</span></div>
+<figure><svg id="plan" viewBox="-0.35 -0.35 6.4734 4.4277" role="img" aria-label="墙体、已摆家具和当前搬运物的等比例平面图"><defs>
+<pattern id="bamboo" width=".036" height=".2" patternUnits="userSpaceOnUse"><rect width=".036" height=".2" fill="#dec294"/><path d="M.004 0v.2" stroke="#ba9664" stroke-width=".005"/></pattern>
+<pattern id="linen" width=".06" height=".06" patternUnits="userSpaceOnUse"><rect width=".06" height=".06" fill="#c7d5c2"/><path d="M0 .006h.06 M.006 0v.06" stroke="#d3dfce" stroke-width=".009"/></pattern>
+<pattern id="boards" width="1.28" height=".22" patternUnits="userSpaceOnUse"><rect width="1.28" height=".22" fill="#f4eee3"/><path d="M0 .001h1.28 M.78 0v.11 M.21 .11v.11 M0 .11h1.28" stroke="#e7dfd2" stroke-width=".006"/></pattern>
+<clipPath id="room-cut"><polygon points="4.74650,-0.13000 -0.13000,-0.13000 -0.13000,3.85770 5.90340,3.85770 5.90340,2.50640 4.74650,2.50640 4.74650,-0.13000"/></clipPath></defs><g class="interior-scene"><polygon points="7.08160,6.69910 8.99520,6.69910 8.99520,6.45060 8.99520,4.71100 8.99520,3.72770 9.10340,3.72770 9.10340,2.63640 7.81680,2.63640 7.68700,2.63640 6.74640,2.63640 6.56260,2.63640 5.77340,2.63640 5.77340,3.72770 2.31370,3.72770 2.31370,4.34360 2.31370,7.04490 2.31370,7.88770 4.50840,7.88770 5.23280,7.88770 5.30850,7.88770 5.30850,10.40530 7.08160,10.40530 7.08160,10.16750 7.08160,9.20590 7.08160,6.69910" fill="#f3f3ed"/><polygon points="4.61650,0.00000 0.00000,0.00000 0.00000,3.72770 0.63790,3.72770 2.31370,3.72770 5.77340,3.72770 5.77340,2.63640 5.53550,2.63640 4.73550,2.63640 4.61650,2.63640 4.61650,0.00000" fill="url(#boards)"/><polygon points="6.56260,0.00000 4.61650,0.00000 4.61650,2.63640 4.73550,2.63640 5.53550,2.63640 5.77340,2.63640 6.56260,2.63640 6.56260,0.81040 6.56260,0.00000" fill="#f3f3ed"/><polygon points="7.81680,0.81040 6.56260,0.81040 6.56260,2.63640 6.74640,2.63640 7.68700,2.63640 7.81680,2.63640 7.81680,1.88010 7.81680,0.81040" fill="#f3f3ed"/><polygon points="9.10340,0.81040 7.81680,0.81040 7.81680,1.88010 7.81680,2.63640 9.10340,2.63640 9.10340,0.81040" fill="#f3f3ed"/><polygon points="13.00630,0.81040 9.10340,0.81040 9.10340,2.63640 9.10340,3.72770 11.10350,3.72770 13.00630,3.72770 13.00630,0.81040" fill="#f3f3ed"/><polygon points="11.10350,6.59110 11.10350,3.72770 9.10340,3.72770 8.99520,3.72770 8.99520,4.71100 8.99520,6.45060 8.99520,6.69910 9.36280,6.69910 9.36280,6.59110 9.49260,6.59110 10.32510,6.59110 11.10350,6.59110" fill="#f3f3ed"/><polygon points="11.10350,7.92010 11.10350,6.59110 10.32510,6.59110 9.49260,6.59110 9.36280,6.59110 9.36280,6.69910 9.36280,7.92010 11.10350,7.92010" fill="#f3f3ed"/><polygon points="0.63790,7.88770 1.58930,7.88770 2.31370,7.88770 2.31370,7.04490 2.31370,4.34360 2.31370,3.72770 0.63790,3.72770 0.63790,7.88770" fill="#f3f3ed"/><polygon points="5.30850,10.90230 5.30850,10.40530 5.30850,7.88770 5.23280,7.88770 4.50840,7.88770 2.31370,7.88770 1.58930,7.88770 1.58930,10.90230 5.30850,10.90230" fill="#f3f3ed"/><polygon points="0,0.12 4.6165,0.12 4.6165,-0.12 0,-0.12" class="solid-wall"/><polygon points="4.6165,0.12 6.5626,0.12 6.5626,-0.12 4.6165,-0.12" class="solid-wall"/><polygon points="6.4426,0 6.4426,0.8104 6.6826,0.8104 6.6826,0" class="solid-wall"/><polygon points="6.5626,0.9304 7.8168,0.9304 7.8168,0.6904 6.5626,0.6904" class="solid-wall"/><polygon points="7.8168,0.9304 9.1034,0.9304 9.1034,0.6904 7.8168,0.6904" class="solid-wall"/><polygon points="9.1034,0.9304 13.0063,0.9304 13.0063,0.6904 9.1034,0.6904" class="solid-wall"/><polygon points="12.8863,0.8104 12.8863,3.7277 13.1263,3.7277 13.1263,0.8104" class="solid-wall"/><polygon points="13.0063,3.6077 11.1035,3.6077 11.1035,3.8477 13.0063,3.8477" class="solid-wall"/><polygon points="10.9835,3.7277 10.9835,6.5911 11.2235,6.5911 11.2235,3.7277" class="solid-wall"/><polygon points="10.9835,6.5911 10.9835,7.9201 11.2235,7.9201 11.2235,6.5911" class="solid-wall"/><polygon points="11.1035,7.8001 9.3628,7.8001 9.3628,8.0401 11.1035,8.0401" class="solid-wall"/><polygon points="9.4828,7.9201 9.4828,6.6991 9.2428,6.6991 9.2428,7.9201" class="solid-wall"/><polygon points="9.3628,6.5791 8.9952,6.5791 8.9952,6.8191 9.3628,6.8191" class="solid-wall"/><polygon points="8.9952,6.5791 7.0816,6.5791 7.0816,6.8191 8.9952,6.8191" class="solid-wall"/><polygon points="6.9616,6.6991 6.9616,9.2059 7.2016,9.2059 7.2016,6.6991" class="solid-wall"/><polygon points="6.9616,10.1675 6.9616,10.4053 7.2016,10.4053 7.2016,10.1675" class="solid-wall"/><polygon points="7.0816,10.2853 5.3085,10.2853 5.3085,10.5253 7.0816,10.5253" class="solid-wall"/><polygon points="5.1885,10.4053 5.1885,10.9023 5.4285,10.9023 5.4285,10.4053" class="solid-wall"/><polygon points="5.3085,10.7823 1.5893,10.7823 1.5893,11.0223 5.3085,11.0223" class="solid-wall"/><polygon points="1.7093,10.9023 1.7093,7.8877 1.4693,7.8877 1.4693,10.9023" class="solid-wall"/><polygon points="1.5893,7.8377 0.6379,7.8377 0.6379,7.9377 1.5893,7.9377" class="solid-wall"/><polygon points="0.6879,7.8877 0.6879,3.7277 0.5879,3.7277 0.5879,7.8877" class="solid-wall"/><polygon points="0.6379,3.6177 0,3.6177 0,3.8377 0.6379,3.8377" class="solid-wall"/><polygon points="0.12,3.7277 0.12,0 -0.12,0 -0.12,3.7277" class="solid-wall"/><polygon points="0.6379,3.8377 2.3137,3.8377 2.3137,3.6177 0.6379,3.6177" class="solid-wall"/><polygon points="2.3137,3.8377 5.7734,3.8377 5.7734,3.6177 2.3137,3.6177" class="solid-wall"/><polygon points="4.5565,0 4.5565,2.6364 4.6765,2.6364 4.6765,0" class="solid-wall"/><polygon points="4.6165,2.6964 4.7355,2.6964 4.7355,2.5764 4.6165,2.5764" class="solid-wall"/><polygon points="5.5355,2.6964 5.7734,2.6964 5.7734,2.5764 5.5355,2.5764" class="solid-wall"/><polygon points="5.7734,2.6964 6.5626,2.6964 6.5626,2.5764 5.7734,2.5764" class="solid-wall"/><polygon points="6.6826,2.6364 6.6826,0.8104 6.4426,0.8104 6.4426,2.6364" class="solid-wall"/><polygon points="6.5626,2.6964 6.7464,2.6964 6.7464,2.5764 6.5626,2.5764" class="solid-wall"/><polygon points="7.687,2.6964 7.8168,2.6964 7.8168,2.5764 7.687,2.5764" class="solid-wall"/><polygon points="7.8168,2.6964 9.1034,2.6964 9.1034,2.5764 7.8168,2.5764" class="solid-wall"/><polygon points="9.1634,2.6364 9.1634,0.8104 9.0434,0.8104 9.0434,2.6364" class="solid-wall"/><polygon points="7.7618,0.8104 7.7618,1.8801 7.8718,1.8801 7.8718,0.8104" class="solid-wall"/><polygon points="8.9952,3.8477 9.1034,3.8477 9.1034,3.6077 8.9952,3.6077" class="solid-wall"/><polygon points="9.1034,3.8477 11.1035,3.8477 11.1035,3.6077 9.1034,3.6077" class="solid-wall"/><polygon points="8.9352,3.7277 8.9352,4.711 9.0552,4.711 9.0552,3.7277" class="solid-wall"/><polygon points="8.9352,6.4506 8.9352,6.6991 9.0552,6.6991 9.0552,6.4506" class="solid-wall"/><polygon points="9.4828,6.6991 9.4828,6.5911 9.2428,6.5911 9.2428,6.6991" class="solid-wall"/><polygon points="9.3628,6.7111 9.4926,6.7111 9.4926,6.4711 9.3628,6.4711" class="solid-wall"/><polygon points="10.3251,6.7111 11.1035,6.7111 11.1035,6.4711 10.3251,6.4711" class="solid-wall"/><polygon points="2.1937,3.7277 2.1937,4.3436 2.4337,4.3436 2.4337,3.7277" class="solid-wall"/><polygon points="2.1937,7.0449 2.1937,7.8877 2.4337,7.8877 2.4337,7.0449" class="solid-wall"/><polygon points="1.5893,8.0077 2.3137,8.0077 2.3137,7.7677 1.5893,7.7677" class="solid-wall"/><polygon points="2.3137,7.9477 4.5084,7.9477 4.5084,7.8277 2.3137,7.8277" class="solid-wall"/><polygon points="5.2328,7.9477 5.3085,7.9477 5.3085,7.8277 5.2328,7.8277" class="solid-wall"/><polygon points="5.2485,7.8877 5.2485,10.4053 5.3685,10.4053 5.3685,7.8877" class="solid-wall"/><polygon points="5.3085,7.9477 5.7734,7.9477 5.7734,7.8277 5.3085,7.8277" class="solid-wall"/><polygon points="6.9616,9.2059 6.9616,9.2707 7.2016,9.2707 7.2016,9.2059" class="solid-wall"/><polygon points="6.9616,10.1007 6.9616,10.1675 7.2016,10.1675 7.2016,10.1007" class="solid-wall"/><polygon points="5.6634,2.6364 5.6634,2.7553 5.8834,2.7553 5.8834,2.6364" class="solid-wall"/><polygon points="5.6634,3.5653 5.6634,3.7277 5.8834,3.7277 5.8834,3.5653" class="solid-wall"/><polygon points="4.7355,2.6964 4.7755,2.6964 4.7755,2.5764 4.7355,2.5764" class="solid-wall"/><polygon points="5.4955,2.6964 5.5355,2.6964 5.5355,2.5764 5.4955,2.5764" class="solid-wall"/><polygon points="6.7464,2.6964 6.7667,2.6964 6.7667,2.5764 6.7464,2.5764" class="solid-wall"/><polygon points="7.6667,2.6964 7.687,2.6964 7.687,2.5764 7.6667,2.5764" class="solid-wall"/><polygon points="7.7618,1.8801 7.7618,1.91825 7.8718,1.91825 7.8718,1.8801" class="solid-wall"/><polygon points="7.7618,2.59825 7.7618,2.6364 7.8718,2.6364 7.8718,2.59825" class="solid-wall"/><polygon points="9.0434,2.6364 9.0434,2.7553 9.1634,2.7553 9.1634,2.6364" class="solid-wall"/><polygon points="9.0434,3.5653 9.0434,3.7277 9.1634,3.7277 9.1634,3.5653" class="solid-wall"/><polygon points="8.9352,4.711 8.9352,4.7218 9.0552,4.7218 9.0552,4.711" class="solid-wall"/><polygon points="8.9352,5.4518 8.9352,6.4506 9.0552,6.4506 9.0552,5.4518" class="solid-wall"/><polygon points="9.4926,6.7111 9.50885,6.7111 9.50885,6.4711 9.4926,6.4711" class="solid-wall"/><polygon points="10.3088,6.7111 10.3251,6.7111 10.3251,6.4711 10.3088,6.4711" class="solid-wall"/><polygon points="4.5084,7.9477 4.5306,7.9477 4.5306,7.8277 4.5084,7.8277" class="solid-wall"/><polygon points="5.2106,7.9477 5.2328,7.9477 5.2328,7.8277 5.2106,7.8277" class="solid-wall"/><polyline points="7.08160,9.27070 7.08160,10.10070" stroke="#438372" stroke-width=".026" stroke-dasharray=".06 .05"/><polyline points="5.77340,2.75530 5.77340,3.56530" stroke="#438372" stroke-width=".026" stroke-dasharray=".06 .05"/><polyline points="4.77550,2.63640 5.49550,2.63640" stroke="#b2b7b1" stroke-width=".026" stroke-dasharray=".06 .05"/><polyline points="6.76670,2.63640 7.66670,2.63640" stroke="#b2b7b1" stroke-width=".026" stroke-dasharray=".06 .05"/><polyline points="7.81680,1.91825 7.81680,2.59825" stroke="#b2b7b1" stroke-width=".026" stroke-dasharray=".06 .05"/><polyline points="9.10340,2.75530 9.10340,3.56530" stroke="#b2b7b1" stroke-width=".026" stroke-dasharray=".06 .05"/><polyline points="8.99520,4.72180 8.99520,5.45180" stroke="#b2b7b1" stroke-width=".026" stroke-dasharray=".06 .05"/><polyline points="9.50885,6.59110 10.30885,6.59110" stroke="#b2b7b1" stroke-width=".026" stroke-dasharray=".06 .05"/><polyline points="2.31370,4.34360 2.31370,7.04490" stroke="#b2b7b1" stroke-width=".026" stroke-dasharray=".06 .05"/><polyline points="4.53060,7.88770 5.21060,7.88770" stroke="#b2b7b1" stroke-width=".026" stroke-dasharray=".06 .05"/><polyline points="0.00000,0.83000 0.00000,2.95000" stroke="#b8ced0" stroke-width="0.18"/><text x="8.5844" y="10.5349" class="roomname">入户门外</text><text x="4.7463" y="5.6186" class="roomname">玄关 / 客餐厅</text><text x="5.5463" y="1.5235" class="roomname">主卫</text><text x="7.2221" y="1.6856" class="roomname">洗漱</text><text x="8.4222" y="1.9449" class="roomname">厕浴</text><text x="11.1035" y="2.2799" class="roomname">儿童房</text><text x="10.3142" y="5.1108" class="roomname">厨房</text><text x="10.1953" y="7.3258" class="roomname">生活阳台</text><text x="1.4163" y="5.7159" class="roomname">景观阳台</text><text x="3.4273" y="9.2815" class="roomname">次卧</text>
+<g id="settled"></g><polyline id="trail" fill="none" stroke="#48816c" stroke-width=".033" stroke-dasharray=".07 .07"/>
+<g id="target"></g><g id="moving"></g></g><g id="dimensions"><g class="measure"><path d="M2.3 2.25 L2.3 3.6177"/><text x="2.38" y="2.87385" text-anchor="start">1.37 m</text></g><g class="measure"><path d="M3.08 1.66 L4.03 1.66"/><text x="3.555" y="1.5999999999999999" text-anchor="middle">0.95 m</text></g></g></svg></figure>
+<div class="controls"><button id="play" class="control primary" type="button">播放搬入</button><input id="seek" type="range" min="0" step=".01" value="0" aria-label="搬运动画进度"><span id="clock" class="timer"></span><button id="final" class="control" type="button">最终布置</button></div>
+</div><aside><h2 id="stage-title">最终布置</h2><p id="spec" class="sum"></p>
+<ol id="stages" class="stages" aria-label="选择搬运步骤"></ol>
+<p id="reason" class="status" aria-live="polite"></p><p id="stat" class="stat"></p><p id="detail" class="done-list"></p></aside>
+</div></section><p class="note">原户型图已有家具按腾空处理。沿途结构取自既有带墙厚户型。 包件在目标位开箱，组装、翻正与人员空间未模拟。床品为平面示意，床垫不计入本批搬运。 入户与主卧门全开，图估净宽分别为 0.83、0.81 m；假定门外可对正长箱。实际净高、包装允许朝向及尺寸需现场核实。</p></main>
+<script id="multi-route" type="application/json">[{"id": "wardrobe", "name": "移门衣柜", "kind": "wardrobe", "sku": "304.394.76", "spec": "specs/wardrobe.json", "model": "NORDKISA 移门衣柜", "position": [4.265, 1.62, 90], "room": "master_bedroom", "form": "package", "width": 1.2, "depth": 0.47000000000000003, "pose": {"axis": "width", "length": 1.33, "width": 0.16, "vertical_height": 0.53}, "polygon": [[4.5, 2.22], [4.029999999999999, 2.22], [4.029999999999999, 1.02], [4.5, 1.02]], "doors": ["d01", "d02"], "frames": [[8.6, 9.6857, 0, 0], [6.42, 9.42, 0.0, 2.241], [6.22, 9.38, 0.0, 2.601], [6.34, 7.58, -45.0, 4.9154], [6.38, 7.42, -45.0, 5.2754], [6.06, 5.22, 0.0, 8.0177], [6.62, 3.74, 0.0, 9.6323], [6.58, 3.58, 12.0, 9.9923], [4.9, 3.02, 30.0, 11.9888], [4.58, 2.86, 45.0, 12.5118], [4.38, 2.62, 63.0, 13.0201], [4.3, 1.9, 90.0, 14.0435], [4.265, 1.62, 90.0, 14.4035]], "minimum_clearance_m": 0.031374870173784195, "previous_items": [], "reason": "先将柜体送入主卧东侧凹位，朝床的一面使用移门，柜前留出取衣空间。", "seconds": 15.9535, "drawing": "\u003crect x=\"-0.6\" y=\"-0.23500000000000001\" width=\"1.2\" height=\"0.47000000000000003\" rx=\"0.035\" fill=\"#d2ae78\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"-0.565\" y=\"-0.2\" width=\"0.5619999999999999\" height=\"0.4\" rx=\"0.018\" fill=\"url(#bamboo)\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"0.03\" y=\"-0.2\" width=\"0.534\" height=\"0.4\" rx=\"0.018\" fill=\"#e9d2ad\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"-0.575\" y=\"0.19\" width=\"1.15\" height=\"0.024\" rx=\"0.018\" fill=\"#846641\" stroke=\"#796b54\" stroke-width=\".013\"/>", "carry_drawing": "", "room_label": "主卧"}, {"id": "bed", "name": "双人床架", "kind": "bed", "sku": "205.063.91", "spec": "specs/bed.json", "model": "VEVELSTAD 双人床架", "position": [2.3, 1.215, 0], "room": "master_bedroom", "form": "package", "width": 1.56, "depth": 2.07, "pose": {"axis": "width", "length": 2.13, "width": 0.08, "vertical_height": 0.35000000000000003}, "polygon": [[3.08, 0.18000000000000016], [3.08, 2.25], [1.5199999999999998, 2.25], [1.5199999999999998, 0.18000000000000016]], "doors": ["d01", "d02"], "frames": [[8.6, 9.6857, 0, 0], [6.9, 9.34, 18.0, 1.9597], [6.74, 9.18, 42.0, 2.4432], [6.5, 8.78, 54.0, 3.0455], [6.26, 8.34, 57.0, 3.5885], [5.94, 7.74, 27.0, 4.5982], [5.82, 5.78, 0.0, 6.8861], [6.98, 3.86, 6.0, 9.2383], [6.94, 3.82, 18.0, 9.5983], [4.9, 2.94, 27.0, 11.9601], [4.18, 2.62, 57.0, 13.0799], [2.3, 1.27, 90.0, 15.789]], "minimum_clearance_m": 0.01680476848073375, "previous_items": ["wardrobe"], "reason": "利用空出的房间中央转动长箱，在北墙前沿床的长向开箱、组装。", "seconds": 17.339, "drawing": "\u003crect x=\"-0.78\" y=\"-1.035\" width=\"1.56\" height=\"2.07\" rx=\"0.035\" fill=\"#d1dbcb\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"-0.745\" y=\"-0.9949999999999999\" width=\"1.49\" height=\"0.57\" rx=\"0.018\" fill=\"#f5f0e6\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"-0.685\" y=\"-0.9349999999999999\" width=\"0.635\" height=\"0.315\" rx=\"0.065\" fill=\"#fffaf1\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"0.055\" y=\"-0.9349999999999999\" width=\"0.635\" height=\"0.315\" rx=\"0.065\" fill=\"#fffaf1\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"-0.745\" y=\"-0.5049999999999999\" width=\"1.49\" height=\"1.5\" rx=\"0.035\" fill=\"url(#linen)\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"-0.745\" y=\"0.625\" width=\"1.49\" height=\"0.28\" rx=\"0.018\" fill=\"#aabda7\" stroke=\"#796b54\" stroke-width=\".013\"/>", "carry_drawing": "", "room_label": "主卧"}, {"id": "left", "name": "窗侧床头柜", "kind": "nightstand", "sku": "604.476.77", "spec": "specs/nightstand.json", "model": "NORDKISA 床头柜", "position": [1.23, 0.43, 0], "room": "master_bedroom", "form": "product", "width": 0.4, "depth": 0.4, "pose": {"axis": "height", "length": 0.4, "width": 0.4, "vertical_height": 0.67}, "polygon": [[1.43, 0.22999999999999998], [1.43, 0.63], [1.03, 0.63], [1.03, 0.22999999999999998]], "doors": ["d01", "d02"], "frames": [[8.6, 9.6857, 0, 0], [6.25, 9.6857, 0, 2.398], [6.25, 5.1, 0, 7.0772], [6.65, 4.5, 0, 7.8131], [6.65, 3.1603, 0, 9.1801], [1.12, 3.1603, 0, 14.823], [1.23, 2.35, 0, 15.6574], [1.23, 0.43, 0, 17.6166]], "minimum_clearance_m": 0.08749999999999984, "previous_items": ["wardrobe", "bed"], "reason": "从床尾绕行到窗侧，再把第一只床头柜送到床头。", "seconds": 19.1666, "drawing": "\u003crect x=\"-0.2\" y=\"-0.2\" width=\"0.4\" height=\"0.4\" rx=\"0.035\" fill=\"#e4c89c\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"-0.168\" y=\"-0.165\" width=\"0.336\" height=\"0.33\" rx=\"0.018\" fill=\"url(#bamboo)\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"-0.055\" y=\"0.15000000000000002\" width=\"0.11\" height=\"0.018\" rx=\"0.018\" fill=\"#77664b\" stroke=\"#796b54\" stroke-width=\".013\"/>", "carry_drawing": "\u003cg transform=\"rotate(0)\">\u003crect x=\"-0.2\" y=\"-0.2\" width=\"0.4\" height=\"0.4\" rx=\"0.035\" fill=\"#e4c89c\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"-0.168\" y=\"-0.165\" width=\"0.336\" height=\"0.33\" rx=\"0.018\" fill=\"url(#bamboo)\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"-0.055\" y=\"0.15000000000000002\" width=\"0.11\" height=\"0.018\" rx=\"0.018\" fill=\"#77664b\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003c/g>", "room_label": "主卧"}, {"id": "right", "name": "柜侧床头柜", "kind": "nightstand", "sku": "604.476.77", "spec": "specs/nightstand.json", "model": "NORDKISA 床头柜", "position": [3.37, 0.43, 0], "room": "master_bedroom", "form": "product", "width": 0.4, "depth": 0.4, "pose": {"axis": "height", "length": 0.4, "width": 0.4, "vertical_height": 0.67}, "polygon": [[3.5700000000000003, 0.22999999999999998], [3.5700000000000003, 0.63], [3.17, 0.63], [3.17, 0.22999999999999998]], "doors": ["d01", "d02"], "frames": [[8.6, 9.6857, 0, 0], [6.25, 9.6857, 0, 2.398], [6.25, 5.1, 0, 7.0772], [6.65, 4.5, 0, 7.8131], [6.65, 3.1603, 0, 9.1801], [3.62, 3.1603, 0, 12.2719], [3.61, 2.28, 0, 13.1703], [3.6, 0.75, 0, 14.7315], [3.37, 0.43, 0, 15.1337]], "minimum_clearance_m": 0.0875058151271849, "previous_items": ["wardrobe", "bed", "left"], "reason": "沿床与衣柜之间的通道送入第二只床头柜，两只柜的前沿对齐。", "seconds": 16.6837, "drawing": "\u003crect x=\"-0.2\" y=\"-0.2\" width=\"0.4\" height=\"0.4\" rx=\"0.035\" fill=\"#e4c89c\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"-0.168\" y=\"-0.165\" width=\"0.336\" height=\"0.33\" rx=\"0.018\" fill=\"url(#bamboo)\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"-0.055\" y=\"0.15000000000000002\" width=\"0.11\" height=\"0.018\" rx=\"0.018\" fill=\"#77664b\" stroke=\"#796b54\" stroke-width=\".013\"/>", "carry_drawing": "\u003cg transform=\"rotate(0)\">\u003crect x=\"-0.2\" y=\"-0.2\" width=\"0.4\" height=\"0.4\" rx=\"0.035\" fill=\"#e4c89c\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"-0.168\" y=\"-0.165\" width=\"0.336\" height=\"0.33\" rx=\"0.018\" fill=\"url(#bamboo)\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"-0.055\" y=\"0.15000000000000002\" width=\"0.11\" height=\"0.018\" rx=\"0.018\" fill=\"#77664b\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003c/g>", "room_label": "主卧"}, {"id": "chair", "name": "窗边阅读椅", "kind": "chair", "sku": "804.256.41", "spec": "specs/chair.json", "model": "FRÖSET 阅读椅", "position": [0.73, 3.02, -125], "room": "master_bedroom", "form": "product", "width": 0.59, "depth": 0.5700000000000001, "pose": {"axis": "height", "length": 0.59, "width": 0.5700000000000001, "vertical_height": 0.74}, "polygon": [[0.3273366186540787, 2.9418194312947956], [0.7942532838988042, 2.614880862574699], [1.1326633813459213, 3.0981805687052044], [0.6657467161011957, 3.425119137425301]], "doors": ["d01", "d02"], "frames": [[8.6, 9.6857, 0, 0], [6.25, 9.6857, 0, 2.398], [6.25, 5.1, 0, 7.0772], [6.65, 4.5, 0, 7.8131], [6.65, 3.1603, 0, 9.1801], [1.02, 3.1603, 0, 14.925], [0.73, 3.02, -125, 16.5695]], "minimum_clearance_m": 0.0912886770389365, "previous_items": ["wardrobe", "bed", "left", "right"], "reason": "最后布置窗边阅读角，座椅向室内斜转，避开两侧下床路线。", "seconds": 18.1195, "drawing": "\u003crect x=\"-0.265\" y=\"-0.255\" width=\"0.53\" height=\"0.515\" rx=\"0.13\" fill=\"#bb8c5e\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"-0.24\" y=\"-0.17500000000000004\" width=\"0.48\" height=\"0.41000000000000003\" rx=\"0.095\" fill=\"#e6c8a0\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003cpath d=\"M-0.26999999999999996 -0.11500000000000002 Q0 -0.35500000000000004 0.26999999999999996 -0.11500000000000002\" fill=\"none\" stroke=\"#977149\" stroke-width=\".055\" stroke-linecap=\"round\"/>", "carry_drawing": "\u003cg transform=\"rotate(0)\">\u003crect x=\"-0.265\" y=\"-0.255\" width=\"0.53\" height=\"0.515\" rx=\"0.13\" fill=\"#bb8c5e\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"-0.24\" y=\"-0.17500000000000004\" width=\"0.48\" height=\"0.41000000000000003\" rx=\"0.095\" fill=\"#e6c8a0\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003cpath d=\"M-0.26999999999999996 -0.11500000000000002 Q0 -0.35500000000000004 0.26999999999999996 -0.11500000000000002\" fill=\"none\" stroke=\"#977149\" stroke-width=\".055\" stroke-linecap=\"round\"/>\u003c/g>", "room_label": "主卧"}, {"id": "sofa", "name": "客厅双人沙发", "kind": "sofa", "sku": "31252", "spec": "specs/sofa.json", "model": "MARINELLO SMALL SOFA", "position": [3.92, 4.405, 0], "room": "living_room", "form": "package", "width": 1.75, "depth": 0.98, "pose": {"axis": "length", "length": 1.02, "width": 0.75, "vertical_height": 1.79}, "polygon": [[4.795, 3.915], [4.795, 4.8950000000000005], [3.045, 4.8950000000000005], [3.045, 3.915]], "doors": ["d01"], "frames": [[8.6, 9.6857, 0, 0], [6.46, 9.7, 0.0, 2.1837], [5.94, 8.94, 0.0, 3.1234], [6.34, 8.3, 0.0, 3.8935], [6.34, 7.46, 0.0, 4.7506], [4.14, 5.26, 0.0, 7.9254], [3.92, 4.405, 0.0, 8.8263]], "minimum_clearance_m": 0.021241932293398817, "previous_items": ["wardrobe", "bed", "left", "right", "chair"], "reason": "卧室的大件到位后再布置客厅。沙发沿主卧南侧的客厅墙摆放，面向客厅中央。", "seconds": 10.3763, "drawing": "\u003crect x=\"-0.875\" y=\"-0.49\" width=\"1.75\" height=\"0.98\" rx=\"0.035\" fill=\"#bbc8b5\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"-0.77\" y=\"-0.345\" width=\"0.75\" height=\"0.735\" rx=\"0.08\" fill=\"#ced7c6\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"0.015\" y=\"-0.345\" width=\"0.75\" height=\"0.735\" rx=\"0.08\" fill=\"#ced7c6\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"-0.85\" y=\"-0.37\" width=\"0.08\" height=\"0.83\" rx=\"0.035\" fill=\"#a5b59f\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"0.773\" y=\"-0.37\" width=\"0.08\" height=\"0.83\" rx=\"0.035\" fill=\"#a5b59f\" stroke=\"#796b54\" stroke-width=\".013\"/>\u003crect x=\"-0.81\" y=\"-0.45999999999999996\" width=\"1.62\" height=\"0.14\" rx=\"0.055\" fill=\"#9daf97\" stroke=\"#796b54\" stroke-width=\".013\"/>", "carry_drawing": "", "room_label": "玄关 / 客餐厅"}]</script><script>
+const overview={"summary": "5 款家具 · 主卧 5 件，玄关 / 客餐厅 1 件", "design": "白色床架与两只竹制床头柜沿床头对齐。移门衣柜靠主卫隔墙，阅读椅在窗侧斜摆，床尾通道连接两侧床边与主卫。", "detail": "可用地面约 16.67 m²，家具占地约 4.45 m²。图上 0.60 m 净宽的通道连接入口与指定使用点。", "measurements": "床尾 1.37 m　柜前 0.95 m"};
+const stages=JSON.parse(document.querySelector('#multi-route').textContent);
+const $=id=>document.getElementById(id);
+let total=0;
+for(const s of stages){s.start=total;total+=s.seconds}
+let time=total, playing=false, frame=0, previous=null, current=-2, room=true;
+const transform=p=>'translate('+p[0]+' '+p[1]+') rotate('+p[2]+')';
+function icon(s){return '<g transform="'+transform(s.position)+'">'+s.drawing+'</g>'}
+function setView(close){room=close;$('plan').classList.toggle('zoomed',close);$('plan').setAttribute('viewBox',close?'-0.35 -0.35 6.4734 4.4277':'-0.9147779999999999 -0.9147779999999999 14.835855999999998 12.731855999999999');$('whole').setAttribute('aria-pressed',!close);$('bedroom').setAttribute('aria-pressed',close)}
+function clock(t){const n=Math.floor(t);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
+function mode(s){return s.form==='product'?'成品':'包装'}
+const buttons=stages.map((s,i)=>{
+ const li=document.createElement('li'), b=document.createElement('button');
+ b.type='button';b.className='stage-button';
+ const label=document.createElement('span'), detail=document.createElement('small');
+ label.textContent=(i+1)+'　'+s.name;detail.textContent=mode(s)+' · '+s.room_label;b.append(label,detail);
+ b.onclick=()=>{pause();setView(false);draw(s.start)};li.append(b);$('stages').append(li);return b;
+});
+function updatePanel(index){
+ buttons.forEach((b,i)=>{if(i===index)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ const ended=index===stages.length;
+ $('settled').innerHTML=stages.slice(0,index).map(icon).join('');
+ $('dimensions').style.display=ended?'':'none';
+ if(ended){
+  $('moving').innerHTML='';$('target').innerHTML='';$('trail').setAttribute('points','');
+  $('stage-title').textContent='最终布置';$('spec').textContent=overview.summary;
+  $('reason').textContent=overview.design;
+  $('stat').textContent=overview.measurements;$('detail').textContent=overview.detail;return;
+ }
+ const s=stages[index], c=s.pose;
+ $('stage-title').textContent=(index+1)+' / '+stages.length+'　'+s.name;
+ $('spec').textContent=s.model+' · '+s.sku;
+ $('reason').textContent=s.reason;
+ const cm=Math.floor(s.minimum_clearance_m*1000)/10;
+ $('stat').textContent='全程间距 ≥ '+cm.toFixed(1)+' cm';
+ $('detail').textContent=mode(s)+'占地 '+c.length.toFixed(2)+' × '+c.width.toFixed(2)+' m，高 '+c.vertical_height.toFixed(2)+' m。此前就位 '+index+' 件，均参与本段碰撞计算。';
+ $('target').innerHTML='<polygon points="'+s.polygon.map(p=>p.join(',')).join(' ')+'" fill="#e2ead7" fill-opacity=".50" stroke="#739779" stroke-width=".018" stroke-dasharray=".055 .045"/>';
+ $('trail').setAttribute('points',s.frames.map(p=>p[0]+','+p[1]).join(' '));
+ const box='<rect class="pack" x="'+(-c.length/2)+'" y="'+(-c.width/2)+'" width="'+c.length+'" height="'+c.width+'" rx=".016"/><path d="M'+(-c.length*.31)+' 0h'+(c.length*.62)+'" stroke="#ac683d" stroke-width=".022"/>';
+ const product='<rect x="'+(-c.length/2)+'" y="'+(-c.width/2)+'" width="'+c.length+'" height="'+c.width+'" fill="#e5a966" stroke="#a15e33" stroke-width=".022"/>'+s.carry_drawing;
+ $('moving').innerHTML='<g id="active-shape">'+(s.form==='product'?product:box)+'</g><g id="assembled">'+icon(s)+'</g>';
+}
+function draw(t){
+ time=Math.min(total,Math.max(0,t));const index=time>=total?stages.length:stages.findIndex(s=>time<s.start+s.seconds);
+ if(index!==current){current=index;updatePanel(index)}
+ if(index<stages.length){const s=stages[index],local=time-s.start, fs=s.frames, end=fs.at(-1)[3];
+  const j=fs.findIndex(p=>p[3]>=local);let pose=fs.at(-1);
+  if(j>0){const a=fs[j-1],b=fs[j],r=(local-a[3])/(b[3]-a[3]);pose=a.slice(0,3).map((v,n)=>v+(b[n]-v)*r)}
+  else if(j===0){pose=fs[0]}
+  const blend=Math.min(1,Math.max(0,(local-end)/.9));
+  $('active-shape').setAttribute('transform',transform(pose));$('active-shape').setAttribute('opacity',1-blend);$('assembled').setAttribute('opacity',blend);
+ }
+ $('seek').value=time;$('clock').textContent=clock(time)+' / '+clock(total);
+ $('play').textContent=playing?'暂停':time>=total?'播放搬入':'播放';
+}
+function pause(){playing=false;cancelAnimationFrame(frame);previous=null;$('play').textContent=time>=total?'播放搬入':'播放'}
+function tick(now){if(!playing)return;const delta=previous===null?0:(now-previous)/1000;previous=now;draw(time+delta);if(time>=total){pause();setView(true)}else frame=requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(playing){pause();return}if(time>=total){setView(false);draw(0)}playing=true;previous=null;frame=requestAnimationFrame(tick)};
+$('final').onclick=()=>{pause();setView(true);draw(total)};
+$('whole').onclick=()=>setView(false);$('bedroom').onclick=()=>setView(true);
+$('seek').max=total;$('seek').oninput=e=>{pause();if(time>=total)setView(false);draw(Number(e.target.value))};
+setView(true);draw(total);
+</script></body></html>

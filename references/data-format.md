@@ -8,11 +8,11 @@
 |---|---|
 | schema_version | 字符串，当前为 "1.0" |
 | coordinate_system | `unit` 为 `m`、`px` 或 `unknown`，`origin`、`x_axis`、`y_axis`、`scale_source` 说明坐标系。动画要求米制、x 向右且 y 向下 |
-| walls[] | `id`、`start: [x,y]`、`end: [x,y]`。工具以零厚度线计算 |
-| doors[] | `id`、`opening_start`、`opening_end`、`clear_width_m`、`connects: [区域ID,区域ID]`。可用 `type: hinged/sliding/open_passage` 与 `state_for_planning: fully_open/closed/blocked` |
+| walls[] | `id`、`start: [x,y]`、`end: [x,y]`（中心线端点）、`thickness_m`（全厚，米）。厚度变化处拆段，标注或图估依据写入 `validation_notes`。未校准或无法估算时填 null 并说明；旧数据缺省或为 0 时沿用边界线 |
+| doors[] | `id`、`opening_start`、`opening_end`、`clear_width_m`、`connects: [区域ID,区域ID]`，`wall_thickness_m` 为门洞所在墙的全厚，决定净开口两侧门垛的进深。可用 `type: hinged/sliding/open_passage` 与 `state_for_planning: fully_open/closed/blocked` |
 | doors[].clear_start / clear_end | 可选，必须成对，位于几何门洞上且间距等于净宽。省略时工具在几何开口居中取净宽 |
 | areas[] | 推荐，`id`、`name`、`point: [x,y]`。`point` 必须在对应区域内部。用 `outside` 指入户门外 |
-| obstacles[] | 可选，`id` 与 `polygon: [[x,y],...]`，必须是与户型同单位的简单多边形 |
+| obstacles[] | 可选，`id` 与 `polygon: [[x,y],...]`，与户型同单位的简单多边形；图中家具仅在用户明确要求时录入 |
 | validation_notes[] | 标注比例依据、推断、需现场核实的值。`status` 可标记估算状态 |
 
 门洞的几何长度和净宽可以不同。工具把门洞剩余部分视为阻挡。`clear_width_m: null` 表示未核实。未校准比例的户型可预览，不能用于米制选型。所有房间以墙与门洞线共同封闭。

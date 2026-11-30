@@ -46,6 +46,7 @@
     .plan svg { display: block; width: 100%; max-height: 560px; }
     .plan .wall, .plan .opening, .plan .obstacle { vector-effect: non-scaling-stroke; }
     .wall { stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+    .solid-wall { fill: var(--ink); }
     .opening { stroke: var(--blue); stroke-width: 2.7; }
     .opening.sliding { stroke-dasharray: 6 4; }
     .opening.passage { stroke: var(--teal); stroke-dasharray: 1 4; stroke-linecap: round; }
@@ -104,7 +105,7 @@
       <h2 id="floor-title">户型平面图</h2>
       <div class="panel">
         <ul class="legend" aria-label="图例">
-          <li><span class="sample" aria-hidden="true"></span>墙线</li>
+          <li><span class="sample" aria-hidden="true"></span>墙体</li>
           <li><span class="sample hinged" aria-hidden="true"></span>平开门</li>
           <li><span class="sample sliding" aria-hidden="true"></span>推拉门</li>
           <li><span class="sample passage" aria-hidden="true"></span>通口</li>

@@ -3,6 +3,7 @@ import html
 import json
 import math
 from pathlib import Path
+from walls import wall_shapes
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 AXES = {"width": "宽", "depth": "深", "length": "长", "height": "高"}
@@ -19,7 +20,7 @@ def names(floor):
 
 
 def extent(floor, extra_points=()):
-    points = [wall[key] for wall in floor["walls"] for key in ("start", "end")]
+    points = [point for shape in wall_shapes(floor) for point in shape]
     points += [door[key] for door in floor["doors"] for key in ("opening_start", "opening_end")]
     points += [point for obstacle in floor.get("obstacles", []) for point in obstacle["polygon"]]
     points.extend(extra_points)
@@ -39,17 +40,23 @@ def polygon(points, style):
     return f'<polygon points="{" ".join(f"{x:.6g},{y:.6g}" for x, y in points)}" class="{style}"/>'
 
 
+def wall_markup(floor):
+    return "".join(line(*shape, "wall") if len(shape) == 2 else polygon(shape, "solid-wall")
+                   for shape in wall_shapes(floor))
+
+
 def floor_markup(floor):
     x, y, w, h = extent(floor)
     geometry = [polygon(item["polygon"], "obstacle") for item in floor.get("obstacles", [])]
-    geometry += [line(wall["start"], wall["end"], "wall") for wall in floor["walls"]]
+    geometry.append(wall_markup(floor))
     rows = []
     areas = names(floor)
     kinds = {"hinged": ("hinged", "平开门"), "sliding": ("sliding", "推拉门"),
              "open_passage": ("passage", "通口")}
     for door in floor["doors"]:
         style, kind = kinds.get(door.get("type"), ("hinged", "门洞"))
-        geometry.append(line(door["opening_start"], door["opening_end"], f"opening {style}"))
+        geometry.append(line(door.get("clear_start", door["opening_start"]),
+                             door.get("clear_end", door["opening_end"]), f"opening {style}"))
         sides = " ↔ ".join(areas.get(area, area) for area in door["connects"])
         width = door["clear_width_m"]
         width_label = f"{width:g} m" if width is not None else "待核实"
@@ -59,7 +66,7 @@ def floor_markup(floor):
         px, py = area["point"]
         geometry.append(f'<text x="{px}" y="{py}" class="room">{esc(area["name"])}</text>')
     label_size = max(w, h) * .023
-    diagram = (f'<svg viewBox="{x:g} {y:g} {w:g} {h:g}" role="img" aria-label="墙线与门洞"'
+    diagram = (f'<svg viewBox="{x:g} {y:g} {w:g} {h:g}" role="img" aria-label="墙体与门洞"'
                f' style="font-size:{label_size:g}px">{"".join(geometry)}</svg>')
     return diagram, "".join(rows)
 
@@ -176,4 +183,6 @@ def animation(floor, item, cargo, args, doors, waypoints, clearance):
         "area_names": area_names, "clearance_cm": math.floor(clearance * 1000) / 10,
     }
     payload = json.dumps(route, ensure_ascii=False, indent=2).replace("<", "\\u003c")
-    return (ASSETS / "animation.html").read_text(encoding="utf-8").replace("@@ROUTE_DATA@@", payload)
+    return (ASSETS / "animation.html").read_text(encoding="utf-8").replace(
+        "@@WALLS@@", wall_markup(floor)).replace("@@NOTES@@", esc(" ".join(floor.get("validation_notes", [])))).replace(
+        "@@ROUTE_DATA@@", payload)
